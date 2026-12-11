@@ -1,0 +1,2 @@
+# Optional local AI
+Install Ollama separately and start its local server. Download a model appropriate for your hardware. Call generate from local_ai with a synthetic prompt and the installed model name. The adapter only targets localhost; it does not send data to cloud services or require an API key. Model output is untrusted and must be reviewed by a person. Do not include personal records. Unit tests mock network calls; live inference needs a running Ollama installation and is not verified here.
