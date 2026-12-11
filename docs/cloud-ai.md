@@ -1,0 +1,2 @@
+# Optional cloud adapters
+Cloud calls are disabled unless allow_cloud=True is supplied. Set credentials through environment variables only. OpenRouter accepts explicitly free model identifiers; Gemini pricing depends on the account and model. Use only a verified free-tier account with billing disabled if zero expenditure is required. No live requests have been made or verified. Tests use mocked responses. Never send student data or secrets. Provider responses need human review.
