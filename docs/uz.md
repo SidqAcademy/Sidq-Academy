@@ -1,0 +1,2 @@
+# SIDQ ochiq ta’lim vositalari
+Python 3.10 yoki yangiroq versiyasini o‘rnating. Repositoryni yuklab oling va `python checklist.py example.json --lang uz` buyrug‘ini bajaring. Natijada yetishmayotgan hujjat turlari ko‘rsatiladi. Chiqish kodi 0 — ro‘yxat to‘liq, 1 — hujjat yetishmaydi, 2 — xato. `python -m unittest discover -v` orqali testlarni bajaring. Hujjatlarning asl nusxasi yoki shaxsiy ma’lumotlarni kiritmang. Talablar universitetning rasmiy manbasidan olinishi kerak. Bu vosita qabul yoki viza qarorini bermaydi.
