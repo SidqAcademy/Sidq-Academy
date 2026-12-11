@@ -1,0 +1,2 @@
+# Development roadmap
+Current scope: local inventory validation and deterministic dependency planning. Next milestones: validate packaging on supported Python versions; collect voluntary feedback from real users; add opt-in local model adapters with synthetic examples; document privacy boundaries before network integrations. Proposed features are not implemented until tested. No verified external adoption is claimed.
