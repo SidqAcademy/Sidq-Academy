@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sidq-open-education-toolkit"
+version = "0.1.0"
+description = "Local multilingual education workflow utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+sidq-checklist = "checklist:main"
+
+[tool.setuptools]
+py-modules = ["checklist", "workflow"]
