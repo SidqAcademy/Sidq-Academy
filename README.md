@@ -12,7 +12,9 @@ Use generic document identifiers only. Do not upload passports, student records,
 
 ## Status
 
-Initial prototype; no verified adoption or download metrics. Future work may include local workflow orchestration and optional Telegram integration.
+Early-stage toolkit; no verified adoption or download metrics. Includes deterministic workflow planning, tuition filtering and an optional local Ollama adapter. Cloud integrations and Telegram are not implemented.
+
+See [documentation](docs/index.md). Run `python -m pip install .` to install locally. Live model inference requires a separately installed Ollama server.
 
 ## Contributions
 
