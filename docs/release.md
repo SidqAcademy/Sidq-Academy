@@ -1,0 +1,2 @@
+# Release checklist
+Run `python -m unittest discover -v`, then `python -m pip install .` in a clean virtual environment and `sidq-checklist example.json --lang uz` (expected exit code 1). Build with `python -m build` after installing the build tool. Inspect distribution contents for secrets and personal data. PyPI publication requires a maintainer account and explicit release authorization. No public PyPI release is currently claimed.
