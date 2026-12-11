@@ -12,7 +12,7 @@ Use generic document identifiers only. Do not upload passports, student records,
 
 ## Status
 
-Early-stage toolkit; no verified adoption or download metrics. Includes deterministic workflow planning, tuition filtering and an optional local Ollama adapter. Cloud integrations and Telegram are not implemented.
+Early-stage toolkit; no verified adoption or download metrics. Includes deterministic workflow planning, tuition filtering and an optional local Ollama adapter. Optional Gemini and OpenRouter adapters are available with explicit cloud opt-in; live calls are unverified. Telegram is not implemented. See [cloud AI guidance](docs/cloud-ai.md) and [prompt examples](prompts/).
 
 See [documentation](docs/index.md). Run `python -m pip install .` to install locally. Live model inference requires a separately installed Ollama server.
 
