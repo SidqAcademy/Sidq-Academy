@@ -1,0 +1,2 @@
+# Contributing
+Use Python 3.10 or newer. Clone the repository, create a branch, and run `python -m unittest discover -v` before opening a pull request. Explain the problem, include a reproducible example with synthetic data, and add tests for behavior changes. Uzbek translation improvements are welcome. Never include student records, real passports, access tokens or private university communications. This is a new project; external adoption is not yet established.
