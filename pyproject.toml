@@ -15,4 +15,4 @@ dependencies = []
 sidq-checklist = "checklist:main"
 
 [tool.setuptools]
-py-modules = ["checklist", "workflow"]
+py-modules = ["checklist", "workflow", "matching", "local_ai"]
