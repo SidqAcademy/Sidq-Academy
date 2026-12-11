@@ -1,0 +1,2 @@
+# Security and privacy
+This toolkit is intended for local processing of generic document identifiers and task names. It is not a secure document vault. Never commit personal records or credentials. Report vulnerabilities privately through GitHub private vulnerability reporting if enabled; otherwise open a non-sensitive issue asking for a private contact channel. Do not publish exploit details or personal data in issues.
