@@ -1,0 +1,2 @@
+# Program filtering
+Use matching.shortlist(programs, budget, currency, level) to filter annual tuition in a single currency. Each record must contain name, currency, level and annual_fee. Unknown fees are excluded, not treated as zero. No currency conversion, scholarship estimate or admission prediction is provided. Use current official university data and independently verify all costs. Example values in tests are fictional.
