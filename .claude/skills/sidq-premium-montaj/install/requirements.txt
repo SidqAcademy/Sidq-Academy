@@ -1,0 +1,9 @@
+# SIDQ Premium Montaj — bepul Python kutubxonalar
+numpy
+pillow
+soundfile
+pyloudnorm
+librosa
+opencv-python-headless==4.10.0.84
+scenedetect
+faster-whisper

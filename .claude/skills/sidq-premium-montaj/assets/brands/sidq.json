@@ -1,0 +1,83 @@
+{
+ "id": "sidq",
+ "name": "SIDQ Academy",
+ "owner": "Bobur Mansuraliyev",
+ "voice": "Ishonchli, xalqaro, premium, tabiiy; ta'lim konsultatsiyasi (Italiya, Turkiya Türkiye Bursları, Koreya, Xitoy, Saudiya, Latviya, Polsha, Kipr, Germaniya, AQSH, Kanada)",
+ "tag": "[SIDQ]",
+ "output_prefix": "SIDQ_",
+ "palette": {
+  "red": "#B3122E",
+  "red_dark": "#7A0C1F",
+  "white": "#FFFFFF",
+  "plaque": "#F2F0F4",
+  "ink": "#121212",
+  "ink_soft": "#2A2930",
+  "grey": "#4A4950",
+  "blue": "#1E4DB7",
+  "blue_light": "#4A7BE0",
+  "gold": "#C9A24B",
+  "bg": "#0B0B0B",
+  "amber": "#E07A3A",
+  "paper": "#F2F0F4"
+ },
+ "palette_status": "TAXMINIY: haqiqiy hex qiymatlarni rasmiy SIDQ logotipidan oling (scripts/sidq_montaj.py brandkit --logo logo.png) va tasdiqlang",
+ "fonts": {
+  "title": "Montserrat",
+  "title_weight": 800,
+  "subtitle": "Poppins",
+  "subtitle_weight": 700,
+  "serif_accent": "Playfair Display",
+  "serif_italic": true,
+  "label": "Inter",
+  "display": "Bebas Neue"
+ },
+ "logo": {
+  "file": "13_BRAND_ASSETS/sidq_logo_white.png",
+  "position": "top-right",
+  "x": 930,
+  "y": 260,
+  "width": 150,
+  "opacity": 0.92,
+  "rule": "Rasmiy logo PNG (fonsiz). Buzilmaydi, rangi almashtirilmaydi, kichik va did bilan."
+ },
+ "layout": {
+  "safe": {
+   "x0": 150,
+   "x1": 930,
+   "y0": 230,
+   "y1": 1595
+  },
+  "ig_ui_top": 220,
+  "ig_ui_bottom": 380,
+  "hook_y": 420,
+  "eyes_y": 810,
+  "subtitle_y": 1260,
+  "subtitle_y_fullscreen": 1500,
+  "subtitle_max_y": 1540,
+  "text_max_width": 780
+ },
+ "look": {
+  "hook": "3 ta harakatli B-roll, to'q qizil dumaloq plakat (qalin oq Poppins), tepa-pastda kichik qiya Playfair so'z, burchakda mavzuga mos belgi",
+  "subtitle": "oq plakat, qora Poppins; aytilgan so'z qorayadi (keyingi so'z kulrang); 1-3 so'z; ko'krak darajasi",
+  "key_fact": "ikki qavatli ko'k/oq teg (masalan IELTS / ball)",
+  "background": "asl va tiniq, blur yo'q; kesimlarda 1.04 va 1.16 masshtab almashinadi",
+  "broll_transition": "qisqa zoom-blur va RGB split",
+  "bottom": "yengil qoraytiruvchi gradient; CTA da ingichka oltin strelkalar; tepada SIDQ logo"
+ },
+ "forbidden": [
+  "raqobatchi logolari/brendi/videolari",
+  "kafolat so'zlari (100% grant, viza kafolati, joy cheklangan)",
+  "AI ovoz",
+  "slideshow (harakatsiz rasm)",
+  "sariq strelkalar va bachkana grafika (v4 Italiya rad etilgan)",
+  "katta oq oddiy subtitr (eski shablon)",
+  "3D xrom/qiyshiq yozuv",
+  "yuzni yopish"
+ ],
+ "cta_examples": [
+  "Bepul konsultatsiya uchun komentda + qoldiring",
+  "Saqlab qo'ying",
+  "Savolni direktga yozing"
+ ],
+ "metrics": "HISOBOT: konsultatsiya/murojaat, shartnoma/konsultatsiya, shartnoma/murojaat"
+}

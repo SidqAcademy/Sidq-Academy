@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>WSS storis shabloni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@500;600;700&family=Playfair+Display:wght@800&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+
+  /* ===== FON: to'q ko'kdan yorqin ko'kka, o'ng pastda yorug'lik ===== */
+  .story {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: linear-gradient(160deg, #061a4f 0%, #0b3aa8 32%, #0f55d6 62%, #1569e8 100%);
+    font-family: 'Quicksand', sans-serif; color: #fff;
+  }
+  .story::before { /* chap tepadagi yengil diagonal chiziqlar */
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 26px);
+    -webkit-mask-image: linear-gradient(160deg, #000 0%, transparent 55%);
+            mask-image: linear-gradient(160deg, #000 0%, transparent 55%);
+  }
+  .story::after { /* o'ng pastki burchakdagi nur */
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 760px 640px at 104% 104%, rgba(215,232,255,1) 0%, rgba(120,180,255,.6) 25%, rgba(30,110,240,0) 70%);
+  }
+  .layer { position: absolute; inset: 0; z-index: 1; }
+
+  /* ===== LOGO ===== */
+  .logo { position: absolute; left: 82px; top: 262px; text-align: left; line-height: 1; }
+  .logo .wss { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 86px; letter-spacing: 1px; }
+  .logo .sub { font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 21px; margin-top: 0; letter-spacing: .2px; }
+
+  /* ===== BAYROQ ===== */
+  .flag { position: absolute; filter: drop-shadow(0 10px 18px rgba(0,0,20,.35)); }
+  .flag.corner { right: 70px; top: 300px; width: 165px; transform: rotate(-4deg); }
+  .flag.center { left: 50%; top: 455px; width: 230px; transform: translateX(-50%) rotate(3deg); }
+
+  /* ===== MATN ===== */
+  .bebas { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 1px; line-height: .92; }
+  .center-x { position: absolute; left: 0; right: 0; text-align: center; }
+  .title { font-size: 118px; }
+  .subtitle { font-size: 37px; font-weight: 500; opacity: .9; }
+
+  /* ===== KARTALAR ===== */
+  .cards { position: absolute; left: 70px; right: 70px; top: 680px; display: flex; flex-direction: column; gap: 26px; }
+  .card {
+    position: relative; height: 254px; border-radius: 30px;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+    border: 2px solid rgba(255,255,255,.28);
+    display: flex; align-items: center;
+  }
+  .num {
+    position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
+    width: 94px; height: 94px; border-radius: 50%; background: #fff; color: #0b2f86;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue'; font-size: 72px; padding-top: 6px;
+  }
+  .card .body { margin-left: 150px; margin-right: 40px; flex: 1; text-align: center; }
+  .card h3 { font-family: 'Bebas Neue'; font-weight: 400; font-size: 84px; line-height: .95; letter-spacing: 1px; }
+  .card p { font-size: 38px; font-weight: 600; line-height: 1.3; margin-top: 10px; opacity: .92; }
+
+  .more { font-size: 42px; font-weight: 600; opacity: .85; display: flex; justify-content: center; align-items: center; gap: 22px; }
+
+  /* ===== CTA ===== */
+  .cta-title { font-size: 142px; }
+  .cta-title .l2 { font-size: 126px; display: block; }
+  .yellow { color: #FFC61A; }
+  .phone { font-size: 33px; font-weight: 600; opacity: .7; }
+  .tagline { font-size: 40px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 18px; }
+
+  /* tekshirish uchun safe zona ramkasi (?safe=1) */
+  .safe { position: absolute; left: 80px; right: 80px; top: 250px; bottom: 250px; border: 3px dashed #ff2d55; z-index: 5; display: none; }
+  .show-safe .safe { display: block; }
+</style>
+</head>
+<body>
+<div class="story" id="story">
+  <div class="layer" id="layer"></div>
+  <div class="safe"></div>
+</div>
+
+<!-- Bayroq (AQSh, hilpirab turgan) -->
+<template id="flag-usa">
+<svg viewBox="0 0 190 130" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="wave"><path d="M2,14 C45,-2 95,26 188,6 L188,116 C140,134 60,104 2,126 Z"/></clipPath>
+    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset=".22" stop-color="#000" stop-opacity=".18"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".7" stop-color="#000" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#wave)">
+    <rect width="190" height="130" fill="#fff"/>
+    <g fill="#d2202f">
+      <rect y="0" width="190" height="10"/><rect y="20" width="190" height="10"/><rect y="40" width="190" height="10"/>
+      <rect y="60" width="190" height="10"/><rect y="80" width="190" height="10"/><rect y="100" width="190" height="10"/>
+      <rect y="120" width="190" height="10"/>
+    </g>
+    <rect width="82" height="70" fill="#22318a"/>
+    <g fill="#fff" id="stars"></g>
+    <rect width="190" height="130" fill="url(#shade)"/>
+  </g>
+</svg>
+</template>
+
+<template id="flag-it"><svg viewBox="0 0 190 130" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="wave2"><path d="M2,14 C45,-2 95,26 188,6 L188,116 C140,134 60,104 2,126 Z"/></clipPath><linearGradient id="shade2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".22" stop-color="#000" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset=".7" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient></defs><g clip-path="url(#wave2)"><rect width="64" height="130" fill="#009246"/><rect x="63" width="64" height="130" fill="#fff"/><rect x="126" width="64" height="130" fill="#ce2b37"/><rect width="190" height="130" fill="url(#shade2)"/></g></svg></template>
+<script>
+/* ================== MATN SHU YERDA O'ZGARTIRILADI ================== */
+const SLIDES = {
+  3: { type:'list', flag:'it', titleSize:104, title:'ITALIYAGA BORISHDAN OLDIN<br>2 NARSANI O\'YLAB QO\'YING', subTop:700, subtitle:'oldindan rejalashtirish xotirjamlik beradi', cardsTop:800, cardH:300,
+    items:[{h:'YASHASH JOYI',p:'Yotoqxona yoki ijara'},{h:'SUG\'URTA',p:'Viza va ruxsatnoma uchun<br>kerak bo\'lishi mumkin'}], more:'Davomi bor' },
+  4: { type:'cta', flag:'it', title1:'ITALIYAGA', title2:'TAYYORMISIZ?', text:'Oldindan rejalashtirish<br>xotirjamlik beradi', cta:'SAVOLLAR UCHUN YOZING', ctaSub:'@Consultant_Sunnatilla', phone:'', tagline:'WSS always with you' },
+  1: {
+    type: 'list',
+    title: 'KAMPUS HAYOTI',
+    subtitle: "o'qishdan tashqari ham ko'p imkoniyat bor",
+    items: [
+      { h: 'KUTUBXONA VA KAMPUS', p: "O'qish va dam olish uchun<br>qulay muhit" },
+      { h: 'KLUBLAR VA SPORT',    p: "Qiziqishingizga qarab<br>faoliyatga qo'shilasiz" },
+      { h: "YANGI DO'STLAR",      p: "Turli joydan kelgan<br>talabalar bilan tanishasiz" },
+    ],
+    more: 'Davomi bor',
+  },
+  2: {
+    type: 'cta',
+    title1: 'SIZ HAM SHUNDAY', title2: 'HAYOTNI ISTAYSIZMI?',
+    text: "Yangi muhitga moslashishni osonlashtirish<br>uchun oldindan tayyorgarlik ko'riladi",
+    cta: 'MUROJAAT QILING',
+    ctaSub: 'direktga yoki komentda + qoldiring',
+    phone: '+998 XX XXX XX XX',
+    tagline: 'WSS always with you',
+  },
+};
+/* ================================================================== */
+
+const q = new URLSearchParams(location.search);
+const s = SLIDES[q.get('slide') || 1];
+if (q.get('safe')) document.getElementById('story').classList.add('show-safe');
+
+const logo = `<div class="logo"><div class="wss">WSS</div><div class="sub">international academy</div></div>`;
+const flag = cls => `<div class="flag ${cls}">${document.getElementById('flag-'+(s.flag||'usa')).innerHTML}</div>`;
+const arrow = `<svg width="56" height="24" viewBox="0 0 56 24"><path d="M2 12H52M42 2L53 12L42 22" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const heart = `<svg width="38" height="34" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="#6aa8ff"/></svg>`;
+
+let html = logo;
+if (s.type === 'list') {
+  html += flag('corner');
+  html += `<div class="center-x bebas title" style="top:${s.titleTop||478}px;font-size:${s.titleSize||118}px">${s.title}</div>`;
+  html += `<div class="center-x subtitle" style="top:${s.subTop||585}px">${s.subtitle}</div>`;
+  html += `<div class="cards" style="top:${s.cardsTop||680}px">` + s.items.map((it, i) => `
+    <div class="card" style="height:${s.cardH||254}px"><div class="num">${i + 1}</div>
+      <div class="body"><h3>${it.h}</h3><p>${it.p}</p></div></div>`).join('') + `</div>`;
+  html += `<div class="center-x more" style="top:${(s.cardsTop||680)+(s.cardH||254)*s.items.length+26*s.items.length+60}px">${s.more} ${arrow}</div>`;
+} else {
+  html += flag('center');
+  html += `<div class="center-x bebas cta-title" style="top:690px">${s.title1}<span class="l2">${s.title2}</span></div>`;
+  html += `<div class="center-x subtitle" style="top:978px;line-height:1.35">${s.text}</div>`;
+  html += `<div class="center-x bebas yellow" style="top:1192px;font-size:96px">${s.cta}</div>`;
+  html += `<div class="center-x subtitle" style="top:1288px;font-size:39px;font-weight:600">${s.ctaSub}</div>`;
+  html += `<div class="center-x phone" style="top:1528px">${s.phone}</div>`;
+  html += `<div class="center-x tagline" style="top:1582px">${s.tagline} ${heart}</div>`;
+}
+document.getElementById('layer').innerHTML = html;
+
+/* bayroqdagi yulduzlar */
+document.querySelectorAll('#stars').forEach(g => {
+  let st = '';
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++)
+    st += `<circle cx="${7 + c * 9.6 + (r % 2) * 4.8}" cy="${6 + r * 9.6}" r="2.3"/>`;
+  g.innerHTML = st;
+});
+</script>
+</body>
+</html>
+
+

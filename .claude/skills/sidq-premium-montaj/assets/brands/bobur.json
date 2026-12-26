@@ -1,0 +1,78 @@
+{
+ "id": "bobur",
+ "name": "Bobur Mansuraliyev",
+ "owner": "Bobur Mansuraliyev",
+ "voice": "Shaxsiy blog: tadbirkorlik, shaxsiy o'sish, sayohat, biznes, lifestyle; samimiy, birinchi shaxs, hikoya",
+ "tag": "[BOBUR]",
+ "output_prefix": "BOBUR_",
+ "palette": {
+  "ink": "#0B0B0B",
+  "white": "#FFFFFF",
+  "paper": "#F4F1EC",
+  "amber": "#E07A3A",
+  "amber_dark": "#9C4A1C",
+  "grey": "#8A8580",
+  "bg": "#0B0B0B",
+  "red": "#E07A3A",
+  "red_dark": "#9C4A1C",
+  "plaque": "#F4F1EC",
+  "ink_soft": "#2A2724",
+  "blue": "#3B4A5A",
+  "blue_light": "#5C7089",
+  "gold": "#C9A24B"
+ },
+ "palette_status": "TAKLIF: SIDQ dan ajralib turadigan monoxrom + bitta iliq aksent. Bobur aka tasdiqlasa qoladi, bo'lmasa almashtiring.",
+ "fonts": {
+  "title": "Playfair Display",
+  "title_weight": 700,
+  "subtitle": "Inter",
+  "subtitle_weight": 600,
+  "serif_accent": "Playfair Display",
+  "serif_italic": true,
+  "label": "Inter",
+  "display": "Oswald"
+ },
+ "logo": {
+  "file": null,
+  "position": "none",
+  "rule": "Logo yo'q. Pastki chapda kichik @handle (Inter 36px, 70% opacity) faqat CTA bo'lagida."
+ },
+ "layout": {
+  "safe": {
+   "x0": 150,
+   "x1": 930,
+   "y0": 230,
+   "y1": 1595
+  },
+  "ig_ui_top": 220,
+  "ig_ui_bottom": 380,
+  "hook_y": 420,
+  "eyes_y": 810,
+  "subtitle_y": 1260,
+  "subtitle_y_fullscreen": 1500,
+  "subtitle_max_y": 1540,
+  "text_max_width": 780
+ },
+ "look": {
+  "hook": "0-2 s da kuzatiladigan real detal; editorial serif sarlavha (Playfair), kichik Inter izoh; plakatlar yo'q",
+  "subtitle": "oq Inter 600, yumshoq soya, 1-3 so'z; muhim so'z amber; plakat yo'q",
+  "key_fact": "hujjatli pastki uchlik (lower third): ingichka amber chiziq + Inter",
+  "background": "asl rang; yengil kinematik vinyetka va 2% grain ruxsat; sahna o'tishlari sekin",
+  "bottom": "yumshoq qoraytirish; CTA bitta savol bilan tugaydi (auditoriyaga)"
+ },
+ "forbidden": [
+  "kompaniya reklamasi",
+  "talaba ma'lumotlari",
+  "to'qilgan xotiralar",
+  "jonli lokatsiya",
+  "begonalarni tanitadigan detallar",
+  "AI ovoz",
+  "SIDQ plakat uslubi (aralashtirmaslik)"
+ ],
+ "cta_examples": [
+  "Siz bo'lsangiz nima qilardingiz?",
+  "Izohda yozing",
+  "Davomini kuzating"
+ ],
+ "metrics": "HISOBOT: saqlash/qamrov, ulashish/qamrov, yangi obunachi/qamrov"
+}
