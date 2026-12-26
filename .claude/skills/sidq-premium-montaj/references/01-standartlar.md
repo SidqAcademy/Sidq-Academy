@@ -15,11 +15,11 @@ Hamma qiymat 1080x1920 kanvas uchun. Manba: FXJ reels-montaj + sidq-reels-style 
 | Logo (SIDQ) | tepa-o'ng, x≈930 o'ng chekka, y≈260, eni 150 px, 92% opacity, fonsiz rasmiy PNG |
 
 ## Yuzni yopmaslik (qat'iy)
-Bosh qutisi = Haar yuz qutisi + tepaga 45%, pastga 25%, yonlarga 12%, + 40 px chegara. Hech qanday matn/ikonka/karta/strelka tegmaydi. Zoom hisobga olinadi (`x' = ax + (x-ax)*s`), elementning butun ko'rinish vaqtidagi eng katta quti bo'yicha. Joy yo'q → element kichrayadi yoki zoom pasayadi (132→112). `captions` buyrug'i kesishuv sonini chiqaradi — 0 bo'lishi shart. To'liq ekran B-roll bo'laklari tekshiruvdan chiqariladi.
+Bosh qutisi = Haar yuz qutisi + tepaga 45%, pastga 25%, yonlarga 12%, + 40 px chegara. Hech qanday matn/ikonka/karta/strelka tegmaydi. Zoom hisobga olinadi (`x' = ax + (x-ax)*s`), elementning butun ko'rinish vaqtidagi eng katta quti bo'yicha. Joy yo'q → element kichrayadi (lekin minimal shriftdan pastga emas) yoki zoom pasayadi (132→112). Yaqin plan (bosh qutisi safe zonaning ko'p qismini egallasa): dvigatel soch/peshona chegarasidan voz kechib, faqat yuzning o'zi (Haar qutisi + 24 px) bo'sh qoldiradi va `captions` buni "yaqin plan" deb yozadi; yuzning o'zi hech qachon yopilmaydi. `captions` buyrug'i kesishuv sonini chiqaradi — 0 bo'lishi shart. To'liq ekran B-roll bo'laklari tekshiruvdan chiqariladi.
 
 ## Yozuv (tipografika)
 - 2D, tekis, gorizontal. Yo'q: 3D ekstruziya, xrom gradient, bevel, glow, aks, burilish, diagonal, perspektiva, yoy.
-- Tracking 0…30 (200+ yo'q). Izohlar ≥44 px, 100% opacity. Sarlavhaga drop shadow yo'q (o'qilish uchun gradient).
+- Tracking 0…30 (200+ yo'q). Minimal shrift: izoh/subtitr/so'z 44 px, CTA 48 px, hook 56 px — dvigatel bundan kichraytirmaydi, sig'masa 2 qatorga bo'ladi (QC: `captions.ass` dagi har bir Style ≥44). 100% opacity. Sarlavhaga drop shadow yo'q (o'qilish uchun gradient).
 - Urg'u (qahramon) so'z ekranda ≥1.5 s, har bo'limda bitta. Hook ≤12 so'z, so'zlar birdaniga chiqadi (so'zma-so'z emas), 1-kadrdan.
 - Subtitr: 1–3 so'z, ≤21–22 belgi, ≥5 kadr, sahna almashishidan ±3 kadr ichida boshlanmaydi/tugamaydi; aytilgan gap qisqartirilmaydi; grafikadagi so'z subtitrda takrorlanmaydi.
 - Rang: SIDQ — oq asosiy, qizil/ko'k plakat, ingichka oltin strelka; sariq aksent, rangli "bachkana" strelkalar yo'q. Bobur — oq/qora + bitta amber.

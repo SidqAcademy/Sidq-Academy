@@ -864,6 +864,26 @@ def face_to_out(f: dict, rf: dict) -> dict:
     }
 
 
+MIN_SIZE = {"hook": 56, "cta": 48, "subtitle": 44, "keyword": 44, "card": 44, "label": 44}  # 01-standartlar: izohlar ≥44 px
+FACE_HARD_MARGIN = 24  # yuzning o'zi (ko'z/og'iz/iyak) + 24 px: hech qachon yopilmaydi
+
+
+def min_size_for(preset: dict, kind: str) -> int:
+    return int(preset.get("min_size", MIN_SIZE.get(kind, 44)))
+
+
+def face_rect(face: dict, margin: int = FACE_HARD_MARGIN) -> tuple[int, int, int, int]:
+    """Yuzning o'zi (Haar qutisi) + kichik chegara — qattiq chegara, yaqin planda ham yopilmaydi."""
+    x, y, w, h = face["x"], face["y"], face["w"], face["h"]
+    return (int(x - margin), int(y - margin), int(x + w + margin), int(y + h + margin))
+
+
+def union_boxes(boxes):
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
 def head_box(face: dict, margin: int = 40) -> tuple[int, int, int, int]:
     """Bosh qutisi: tepaga +45%, pastga +25%, yonlarga +12%, +40 px chegara (yuz yopilmasligi qoidasi)."""
     x, y, w, h = face["x"], face["y"], face["w"], face["h"]
@@ -1547,12 +1567,18 @@ def auto_plan(prj: Project, presets: list[dict]) -> dict:
         t_mark += 7
     # CTA: bitta aniq qator, ikonka bilan. Oxirgi gap CTA so'zlarini o'z ichiga olsa, o'sha matn; CTA oynasida subtitr chiqmaydi.
     cta_s = max(0.0, dur - 4.0)
-    tail_words = [w["w"] for w in words if w["s"] >= cta_s - 0.3]
-    tail_text = " ".join(tail_words)
     cta_text = brand["cta_examples"][0]
-    if re.search(r"koment|obuna|yozing|saqla|bosing|direkt|konsult", tail_text, re.I) and 3 <= len(tail_words) <= 12:
-        cta_text = re.sub(r"[.!?]$", "", tail_text)
-        cta_s = max(0.0, min(cta_s, next(w["s"] for w in words if w["s"] >= cta_s - 0.3) - 0.05))
+    # oxirgi GAP (oldingi gapning tugash belgisidan keyin): CTA so'zlari bo'lsa o'sha matn, boshlanishi = gap boshi
+    last_sentence = []
+    for w in reversed(words):
+        if last_sentence and w["w"][-1:] in ".?!":
+            break
+        last_sentence.insert(0, w)
+    if last_sentence:
+        tail_text = " ".join(w["w"] for w in last_sentence)
+        if re.search(r"koment|obuna|yozing|saqla|bosing|direkt|konsult|ulash", tail_text, re.I) and 3 <= len(last_sentence) <= 14 and dur - last_sentence[0]["s"] <= 7.0:
+            cta_text = re.sub(r"[.!?]$", "", tail_text)
+            cta_s = max(0.0, last_sentence[0]["s"] - 0.05)
     cues = [c for c in cues if not (c["kind"] == "subtitle" and c["e"] > cta_s + 0.05)]
     cues.append({"id": "cta", "kind": "cta", "preset": "cta-dynamic", "s": round(cta_s, 3), "e": round(dur, 3), "text": cta_text, "y": 1380, "section": "cta"})
     # zoomlar: 60 s ga 3–5 ta, ≥ 8 s oraliq, CTA da yo'q
@@ -1858,16 +1884,19 @@ class AssBuilder:
         return "\n".join(head + lines) + "\n"
 
 
-def place_cue(cue: dict, preset: dict, brand: dict, faces_edit: list[dict], default_y: float) -> tuple[float, float, float]:
-    """Markaz (cx, cy) va shrift koeffitsienti: safe zona ichida; bosh qutisiga tegmaydi.
-    Joy topilmasa element bosqichma-bosqich kichrayadi (1.0 → 0.6); baribir tegsa, eng yaxshi variant qaytadi."""
+def place_cue(cue: dict, preset: dict, brand: dict, faces_edit: list[dict], default_y: float) -> tuple[float, float, float, str]:
+    """Markaz (cx, cy), shrift koeffitsienti va rejim: safe zona ichida, bosh qutisiga tegmaydi.
+    Shrift min_size dan pastga tushmaydi. Rejim: "ok" — bosh qutisi (soch/peshona +45%) ham bo'sh;
+    "hair" — yaqin plan, faqat yuzning o'zi (+24 px) bo'sh qoldirildi; "overlap" — joy yo'q, yuz bilan eng kam kesishadigan joy."""
     lay = brand["layout"]
     base_size = preset.get("size", 60)
+    kind = cue["kind"]
+    k_min = min(1.0, min_size_for(preset, kind) / max(1, base_size))
+    ks = [k for k in (1.0, 0.9, 0.8, 0.7, 0.6) if k + 1e-9 >= k_min] or [1.0]
     want_y = cue.get("y") or preset.get("y") or default_y
-    boxes = [head_box(f) for f in faces_edit if cue["s"] - 0.3 <= f["t"] <= cue["e"] + 0.3]
-    hb = None
-    if boxes:
-        hb = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    near = [f for f in faces_edit if cue["s"] - 0.3 <= f["t"] <= cue["e"] + 0.3]
+    soft = union_boxes([head_box(f) for f in near])
+    hard = union_boxes([face_rect(f) for f in near])
 
     def geometry(k: float, y: float):
         size = base_size * k
@@ -1879,28 +1908,41 @@ def place_cue(cue: dict, preset: dict, brand: dict, faces_edit: list[dict], defa
         y = max(lay["safe"]["y0"] + hgt / 2, min(lay["safe"]["y1"] - hgt / 2, y))
         return cx, y, wdt, hgt
 
-    def hits(cx, y, wdt, hgt):
-        if not hb:
-            return False
+    def hits(hb, cx, y, wdt, hgt):
         return not (cx + wdt / 2 < hb[0] or cx - wdt / 2 > hb[2] or y + hgt / 2 < hb[1] or y - hgt / 2 > hb[3])
 
-    best = None
-    for k in (1.0, 0.9, 0.8, 0.7, 0.6):
+    def overlap_area(hb, cx, y, wdt, hgt):
+        ix = max(0.0, min(cx + wdt / 2, hb[2]) - max(cx - wdt / 2, hb[0]))
+        iy = max(0.0, min(y + hgt / 2, hb[3]) - max(y - hgt / 2, hb[1]))
+        return ix * iy
+
+    def candidates(hb, k):
         cands = [want_y]
-        if hb:
-            _, _, _, h0 = geometry(k, want_y)
-            below = hb[3] + 40 + h0 / 2
-            above = hb[1] - 40 - h0 / 2
-            cands += [below, above] if cue["kind"] in ("subtitle", "cta") else [above, below]
-            if cue["kind"] in ("subtitle", "cta"):
-                cands = [min(c, lay["subtitle_max_y"] - h0 / 2) for c in cands]
-        for y in cands:
-            cx, cy, wdt, hgt = geometry(k, y)
-            if not hits(cx, cy, wdt, hgt):
-                return cx, cy, k
-            if best is None:
-                best = (cx, cy, k)
-    return best if best else (*geometry(1.0, want_y)[:2], 1.0)
+        _, _, _, h0 = geometry(k, want_y)
+        below = hb[3] + 40 + h0 / 2
+        above = hb[1] - 40 - h0 / 2
+        cands += [below, above] if kind in ("subtitle", "cta") else [above, below]
+        if kind in ("subtitle", "cta"):
+            cands = [min(c, lay["subtitle_max_y"] - h0 / 2) for c in cands]
+        return cands
+
+    if soft is None:
+        cx, cy, _, _ = geometry(1.0, want_y)
+        return cx, cy, 1.0, "ok"
+    for mode, hb in (("ok", soft), ("hair", hard)):
+        for k in ks:
+            for y in candidates(hb, k):
+                cx, cy, wdt, hgt = geometry(k, y)
+                if not hits(hb, cx, cy, wdt, hgt):
+                    return cx, cy, k, mode
+    k = ks[-1]
+    best = None
+    for y in candidates(hard, k):
+        cx, cy, wdt, hgt = geometry(k, y)
+        a = overlap_area(hard, cx, cy, wdt, hgt)
+        if best is None or a < best[0]:
+            best = (a, cx, cy)
+    return best[1], best[2], k, "overlap"
 
 
 def normalize_uz(text: str) -> str:
@@ -1921,23 +1963,36 @@ def wrap_balanced(text: str) -> tuple[str, str]:
 
 
 def fit_text(text: str, preset: dict, maxw: float, kind: str) -> tuple[str, int, int, float]:
-    """Matnni kenglikka sig'dirish: avval shrift kichrayadi; o'qib bo'lmas darajaga tushsa (min_size) 2 qatorga bo'linadi."""
+    """Matnni kenglikka sig'dirish. Shrift min_size dan pastga tushmaydi (standart: izoh ≥44, CTA ≥48, hook ≥56 px);
+    sig'masa 2 qatorga bo'linadi. Ikki qavatli plakat (split_plaque) uchun eng uzun qavat kengligi hisoblanadi."""
     size = int(preset.get("size", 60))
     font, weight, tracking = preset.get("font", ""), preset.get("weight", 700), preset.get("tracking", 0)
-    wdt = text_width_est(text, size, font, weight, tracking)
+    min_size = min_size_for(preset, kind)
+
+    def w(t: str, sz: int) -> float:
+        return text_width_est(t, sz, font, weight, tracking)
+
+    if preset.get("split_plaque") and " " in text:
+        a, b = wrap_balanced(text)
+        longest = max(a, b, key=lambda x: w(x, size))
+        wdt = w(longest, size)
+        if wdt > maxw:
+            size = max(min_size, int(size * maxw / wdt))
+            wdt = w(longest, size)
+        return text, size, 1, min(maxw, wdt)
+    wdt = w(text, size)
     if wdt <= maxw:
         return text, size, 1, wdt
-    min_size = preset.get("min_size", 36 if kind == "subtitle" else 44)
     new_size = int(size * maxw / wdt)
-    if new_size >= min_size or kind == "subtitle" or " " not in text or preset.get("split_plaque"):
-        size = max(28, new_size)
-        return text, size, 1, min(maxw, text_width_est(text, size, font, weight, tracking))
+    if new_size >= min_size or kind == "subtitle" or " " not in text:
+        size = max(min_size, new_size)
+        return text, size, 1, min(maxw, w(text, size))
     a, b = wrap_balanced(text)
-    longest = max(a, b, key=lambda x: text_width_est(x, size, font, weight, tracking))
-    wdt = text_width_est(longest, size, font, weight, tracking)
+    longest = max(a, b, key=lambda x: w(x, size))
+    wdt = w(longest, size)
     if wdt > maxw:
         size = max(min_size, int(size * maxw / wdt))
-        wdt = min(maxw, text_width_est(longest, size, font, weight, tracking))
+        wdt = min(maxw, w(longest, size))
     return a + "\\N" + b, size, 2, wdt
 
 
@@ -1954,7 +2009,7 @@ def head_union(faces_edit: list[dict], s: float, e: float):
 
 def avoid_overlays(cue: dict, cx: float, cy: float, w: float, h: float, overlays: list[dict], hb, lay: dict) -> float:
     """Bir vaqtda ko'rinadigan boshqa elementlar bilan to'qnashmaslik: cy ni yuqoriga/pastga suradi."""
-    others = [o for o in overlays if not (o["t1"] <= cue["s"] or o["t0"] >= cue["e"])]
+    others = [o for o in overlays if not (o["t1"] <= cue["s"] + 0.1 or o["t0"] >= cue["e"] - 0.1)]  # 0.1 s gacha vaqt kesishuvi hisobga olinmaydi
     def box(y):
         return [cx - w / 2, y - h / 2, cx + w / 2, y + h / 2]
     def ok(y):
@@ -2013,6 +2068,7 @@ def cmd_captions(args) -> None:
     order = {"hook": 0, "cta": 1, "subtitle": 2, "keyword": 3, "card": 3, "label": 3}  # majburiy elementlar avval, ixtiyoriylar joy bo'lsa
     cues_sorted = sorted(plan["cues"], key=lambda c: (order.get(c["kind"], 2), c["s"]))
     collisions = 0
+    close_up = 0
     dropped = []
     for cue in cues_sorted:
         preset = pmap.get(cue.get("preset")) or pmap.get("sub-plaque-karaoke") or presets[0]
@@ -2023,21 +2079,30 @@ def cmd_captions(args) -> None:
         pad_x, pad_y = preset.get("pad_x", 0), preset.get("pad_y", 0)
         maxw = lay["text_max_width"] - 2 * pad_x
         text, size, lines, wdt = fit_text(cue_text, preset, maxw, kind)
-        preset = {**preset, "size": size}
+        # minimal shrift matnni maxw dan kengroq qilsa, plakat chetlari (pad_x) qisqaradi — safe zonadan chiqmaydi
+        real_w = max(text_width_est(part, size, preset.get("font", ""), preset.get("weight", 700), preset.get("tracking", 0)) for part in text.split("\\N"))
+        if real_w + 2 * pad_x > lay["text_max_width"]:
+            pad_x = max(12, int((lay["text_max_width"] - real_w) / 2))
+            wdt = min(real_w, lay["text_max_width"] - 2 * pad_x)
+        preset = {**preset, "size": size, "pad_x": pad_x}
         split = bool(preset.get("split_plaque") and " " in cue_text)
         place_preset = {**preset, "place_height_mult": 2.1 if split else lines}
-        cx, cy, kshr = place_cue({**cue, "text": cue_text}, place_preset, brand, faces_edit, default_y)
+        cx, cy, kshr, pmode = place_cue({**cue, "text": cue_text}, place_preset, brand, faces_edit, default_y)
+        if pmode != "ok":
+            close_up += 1
+            log(f"  yaqin plan: {cue['id']} ({preset['id']}) — bosh qutisi safe zonani egallagan, soch/peshona chegarasi ishlatildi (yuzning o'zi {'yopilmaydi' if pmode == 'hair' else 'qisman yopiladi!'})")
         if kshr < 1.0:
             size = int(size * kshr); pad_x = int(pad_x * kshr); pad_y = int(pad_y * kshr)
             preset = {**preset, "size": size, "pad_x": pad_x, "pad_y": pad_y}
             wdt = wdt * kshr
         h_total = (size * 1.2 + 2 * pad_y) * 2 if split else size * 1.25 * lines + 2 * pad_y
         w_total = min(lay["text_max_width"], wdt + 2 * pad_x)
-        hb = head_union(faces_edit, cue["s"], cue["e"])
+        near_faces = [f for f in faces_edit if cue["s"] - 0.3 <= f["t"] <= cue["e"] + 0.3]
+        hb = head_union(faces_edit, cue["s"], cue["e"]) if pmode == "ok" else union_boxes([face_rect(f) for f in near_faces])
         cy2 = avoid_overlays(cue, cx, cy, w_total, h_total, b.overlays, hb, lay)
         if cy2 != cy:
             cy = cy2
-        still_hits = any(not (o["t1"] <= cue["s"] or o["t0"] >= cue["e"]) and rect_hit([cx - w_total / 2, cy - h_total / 2, cx + w_total / 2, cy + h_total / 2], o["box"]) for o in b.overlays)
+        still_hits = any(not (o["t1"] <= cue["s"] + 0.1 or o["t0"] >= cue["e"] - 0.1) and rect_hit([cx - w_total / 2, cy - h_total / 2, cx + w_total / 2, cy + h_total / 2], o["box"]) for o in b.overlays)
         if still_hits and kind in ("keyword", "label", "card"):
             # ixtiyoriy element: joy yo'q bo'lsa qo'yilmaydi (yopish variant emas)
             dropped.append(cue["id"])
@@ -2092,16 +2157,23 @@ def cmd_captions(args) -> None:
         srt.append(f"{n}\n{srt_time(cue['s'])} --> {srt_time(cue['e'])}\n{normalize_uz(cue['text'])}\n")
         n += 1
     write_text(prj.p("04_captions", f"{prj.name}.srt"), "\n".join(srt))
-    inter = 0
+    inter = 0  # yuzning o'zi (+24 px) — 0 bo'lishi SHART
+    inter_head = 0  # bosh qutisi (soch/peshona +45%) — yaqin planda ruxsat etiladi
     for ov in b.overlays:
+        hit_face = hit_head = False
         for f in faces_edit:
             if ov["t0"] - 0.2 <= f["t"] <= ov["t1"] + 0.2:
-                if rect_hit(ov["box"], head_box(f)):
-                    inter += 1
-                    log(f"  kesishuv: {ov['id']} ({ov['preset']}) t={ov['t0']}-{ov['t1']} box={ov['box']}")
+                hit_face = hit_face or rect_hit(ov["box"], face_rect(f))
+                hit_head = hit_head or rect_hit(ov["box"], head_box(f))
+                if hit_face and hit_head:
                     break
-    prj.mark("captions", cues=len(plan["cues"]), presets_used=len(used_presets), face_intersections=inter, collisions=collisions, dropped=dropped)
-    log(f"captions.ass: {len(b.events)} event, {len(plan['cues'])} cue, {len(used_presets)} ta dizayn, yuz kesishuvi: {inter}, element to'qnashuvi: {collisions} (ikkalasi 0 bo'lishi kerak)")
+        if hit_face:
+            inter += 1
+            log(f"  YUZ kesishuvi: {ov['id']} ({ov['preset']}) t={ov['t0']}-{ov['t1']} box={ov['box']}")
+        elif hit_head:
+            inter_head += 1
+    prj.mark("captions", cues=len(plan["cues"]), presets_used=len(used_presets), face_intersections=inter, head_margin_intersections=inter_head, close_up_cues=close_up, collisions=collisions, dropped=dropped)
+    log(f"captions.ass: {len(b.events)} event, {len(plan['cues'])} cue, {len(used_presets)} ta dizayn, yuz kesishuvi: {inter}, element to'qnashuvi: {collisions} (ikkalasi 0 bo'lishi kerak); bosh chegarasi (soch) kesishuvi: {inter_head}, yaqin plan: {close_up}")
     if inter or collisions:
         log("DIQQAT: plan.json da y/vaqtni o'zgartiring yoki elementni kichraytiring/olib tashlang.")
 
@@ -2891,6 +2963,12 @@ def cmd_qc(args) -> None:
             prj.state.get("stages", {}).get("captions", {}).get("face_intersections", 0)
         )
         chk("designer", "yuz bilan kesishuv 0", fi == 0, str(fi))
+        cap_stage = prj.state.get("stages", {}).get("captions", {})
+        hm, cu = cap_stage.get("head_margin_intersections", 0), cap_stage.get("close_up_cues", 0)
+        chk("designer", "bosh qutisi (soch/peshona +45%) ham bo'sh (yaqin planda istisno)", hm == 0 or cu > 0, f"{hm} ta; yaqin plan: {cu}")
+        ass_path = prj.p("04_captions", "captions.ass")
+        sizes = [int(m) for m in re.findall(r"^Style: S_(?!box)[^,]*,[^,]+,(\d+)", ass_path.read_text(encoding="utf-8"), re.M)] if ass_path.exists() else []
+        chk("designer", "matn shrifti ≥ 44 px (01-standartlar)", bool(sizes) and min(sizes) >= 44, f"eng kichik {min(sizes) if sizes else '-'} px")
         col = prj.state.get("stages", {}).get("captions", {}).get("collisions", 0)
         chk("designer", "elementlar bir-birini yopmaydi (to'qnashuv 0)", col == 0, str(col))
         sk = read_json(prj.p("04_edit", "sfx-events.json"), {})
