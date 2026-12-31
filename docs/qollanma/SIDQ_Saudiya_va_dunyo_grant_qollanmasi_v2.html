@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SIDQ Academy · Saudiya va dunyo: 100% grant qoʻllanmasi</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "DejaVu Sans", Arial, sans-serif;
+    font-size: 10.6pt; line-height: 1.5; color: #1a1f24;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  :root {
+    --green: #0b5d3b; --green2: #0f7a4e; --gold: #b8892b; --gold2: #f3e7c9;
+    --ink: #1a1f24; --muted: #5b6670; --line: #d9dee3; --bg: #f4f7f5; --warn: #fff6dc; --warnb: #e5c56a;
+    --pink: #fdeef3; --pinkb: #d46a8f; --blue: #eef4fc; --blueb: #5b86c7;
+  }
+  h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 6pt; color: var(--green); letter-spacing: -0.01em; }
+  h2 { font-size: 16pt; line-height: 1.25; margin: 0 0 8pt; color: var(--green); padding-bottom: 5pt; border-bottom: 2px solid var(--gold); page-break-after: avoid; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: var(--ink); page-break-after: avoid; break-after: avoid; }
+  h4 { font-size: 11pt; margin: 10pt 0 4pt; color: var(--green2); page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  a { color: var(--green2); text-decoration: none; border-bottom: 1px solid #9cc7b2; }
+  strong { font-weight: 600; }
+  small, .muted { color: var(--muted); }
+  .section { height: 0; }
+  .pb { page-break-before: always; break-before: page; }
+  h2 { margin-top: 22pt; }
+  .nobreak { page-break-inside: avoid; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.6pt; page-break-inside: auto; }
+  th, td { border: 1px solid var(--line); padding: 5pt 6pt; vertical-align: top; text-align: left; }
+  th { background: var(--bg); font-weight: 600; color: var(--green); }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  thead { display: table-header-group; }
+  td.c, th.c { text-align: center; }
+  .tag { display: inline-block; font-size: 8.3pt; font-weight: 600; padding: 1pt 6pt; border-radius: 10pt; margin: 0 2pt 2pt 0; white-space: nowrap; }
+  .tg { background: #e3f3ea; color: #0b5d3b; }
+  .tp { background: var(--pink); color: #a9325f; }
+  .tb { background: var(--blue); color: #2d5aa0; }
+  .ty { background: var(--gold2); color: #7a5a12; }
+  .tgr { background: #eceff1; color: #4a5560; }
+  .box { border: 1px solid var(--line); border-left: 4px solid var(--green); background: var(--bg); padding: 8pt 11pt; margin: 8pt 0 10pt; border-radius: 4pt; page-break-inside: avoid; }
+  .warn { border-left-color: var(--warnb); background: var(--warn); }
+  .girls { border-left-color: var(--pinkb); background: var(--pink); }
+  .boys { border-left-color: var(--blueb); background: var(--blue); }
+  .gold { border-left-color: var(--gold); background: var(--gold2); }
+  .box p:last-child { margin-bottom: 0; }
+  .check li { list-style: none; position: relative; padding-left: 16pt; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 3pt; width: 9pt; height: 9pt; border: 1.3px solid #6b7680; border-radius: 2pt; }
+  .cols { display: flex; gap: 12pt; }
+  .cols > div { flex: 1; }
+  .kpi { display: flex; gap: 8pt; margin: 10pt 0; }
+  .kpi > div { flex: 1; border: 1px solid var(--line); border-radius: 6pt; padding: 8pt 10pt; background: #fff; }
+  .kpi b { display: block; font-size: 14pt; color: var(--green); }
+  .kpi span { font-size: 9pt; color: var(--muted); }
+  .toc li { margin-bottom: 4pt; }
+  .toc a { border: 0; color: var(--ink); }
+  .toc .n { display: inline-block; width: 20pt; color: var(--gold); font-weight: 600; }
+
+  /* Cover */
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; break-after: page; }
+  .cover .brand { display: flex; align-items: center; gap: 10pt; }
+  .logo { width: 44pt; height: 44pt; border-radius: 10pt; background: var(--green); color: #fff; font-weight: 800; font-size: 15pt; display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em; }
+  .cover .brandname { font-weight: 700; font-size: 13pt; color: var(--green); letter-spacing: 0.12em; }
+  .cover .brandsub { font-size: 9pt; color: var(--muted); letter-spacing: 0.05em; }
+  .cover .title { font-size: 31pt; line-height: 1.12; font-weight: 800; color: var(--ink); margin: 0 0 12pt; letter-spacing: -0.015em; }
+  .cover .title em { font-style: normal; color: var(--green); }
+  .cover .sub { font-size: 13pt; color: #333; margin: 0 0 16pt; line-height: 1.45; }
+  .cover .pills span { display: inline-block; border: 1px solid var(--green); color: var(--green); border-radius: 12pt; padding: 3pt 10pt; font-size: 9.5pt; font-weight: 600; margin: 0 4pt 5pt 0; }
+  .cover .band { background: var(--green); color: #fff; padding: 12pt 14pt; border-radius: 8pt; }
+  .cover .band b { color: #ffe9b0; }
+  .cover .meta { display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); margin-top: 10pt; }
+  .cta { background: var(--green); color: #fff; border-radius: 8pt; padding: 12pt 14pt; margin: 10pt 0; page-break-inside: avoid; }
+  .cta a { color: #ffe9b0; border-bottom-color: #ffe9b0; }
+  .cta h3 { color: #fff; margin: 0 0 6pt; }
+  .cta p { margin: 0 0 4pt; }
+  .big { font-size: 13pt; font-weight: 700; }
+  .num { display: inline-block; width: 18pt; height: 18pt; line-height: 18pt; text-align: center; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: 9pt; margin-right: 5pt; }
+  .step { display: flex; gap: 8pt; margin-bottom: 7pt; page-break-inside: avoid; }
+  .step .num { flex: none; margin-top: 2pt; }
+  .footnote { font-size: 8.6pt; color: var(--muted); }
+  .q { font-weight: 600; }
+  .score { border: 1px dashed var(--gold); background: #fffdf6; padding: 8pt 11pt; border-radius: 6pt; margin: 8pt 0; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div>
+    <div class="brand">
+      <div class="logo">SQ</div>
+      <div>
+        <div class="brandname">SIDQ ACADEMY</div>
+        <div class="brandsub">XALQARO TAʼLIM KONSALTINGI · OʻZBEKISTON</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="title">Saudiya Arabistoni va dunyoda <em>100% grant</em> asosida oʻqish boʻyicha toʻliq qoʻllanma</p>
+    <p class="sub">Bakalavr · Magistratura · PhD. Qizlar va oʻgʻil bolalar uchun alohida boʻlimlar, yosh chegaralari, universitetlar roʻyxati, barcha taʼlim yoʻnalishlari, hujjatlar va qadamma-qadam ariza tartibi.</p>
+    <div class="pills">
+      <span>Saudiya: 20+ davlat universiteti</span><span>Qizlar uchun ochiq universitetlar</span><span>Yosh chegaralari: 3 bosqich</span><span>Dunyo boʻyicha 15+ toʻliq grant</span><span>Hujjatlar nazorat roʻyxati</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="band">
+      <p style="margin:0 0 4pt"><b>Halol ogohlantirish.</b> "100% grant" bor, lekin u tanlov asosida beriladi. Uni hech kim, hech qaysi firma kafolatlay olmaydi. Qarorni faqat universitet qabul qiladi.</p>
+      <p style="margin:0">Bu qoʻllanma bilan arizani oʻzingiz topshira olasiz. Qaysidir qadamda toʻxtab qolsangiz, <b>SIDQ Academy</b> yoningizda: <b>+998 94 173 33 17</b> · Telegram <b>@SidqAcademy</b></p>
+    </div>
+    <div class="meta"><span>Nashr: 2026-yil dekabr · 2-toʻldirilgan nashr</span><span>Maʼlumotlar rasmiy eʼlonlar asosida, har yili yangilanadi</span></div>
+  </div>
+</div>
+
+<!-- ================= MUNDARIJA ================= -->
+<h2 style="margin-top:0">Mundarija</h2>
+<ol class="toc" style="list-style:none;padding-left:0">
+  <li><span class="n">1</span>SIDQ Academy haqida: kim biz va nega bu qoʻllanma bepul</li>
+  <li><span class="n">2</span>Yoʻl xaritasi: noldan Saudiyaga borguningizcha</li>
+  <li><span class="n">3</span>Yosh chegaralari va umumiy talablar: bakalavr, magistratura, PhD</li>
+  <li><span class="n">4</span>Toʻliq grant nimani qoplaydi</li>
+  <li><span class="n">5</span>Qizlar uchun: qaysi universitetlar ochiq, mahram masalasi, maxsus maslahatlar</li>
+  <li><span class="n">6</span>Oʻgʻil bolalar uchun: eng kuchli yoʻnalishlar va universitetlar</li>
+  <li><span class="n">7</span>Saudiya universitetlari: toʻliq jadval (bosqich, jins, kuchli tomon)</li>
+  <li><span class="n">8</span>Bakalavr: Saudiyada oʻqish mumkin boʻlgan barcha taʼlim yoʻnalishlari</li>
+  <li><span class="n">9</span>Magistratura: taʼlim yoʻnalishlari</li>
+  <li><span class="n">10</span>PhD (doktorantura): taʼlim yoʻnalishlari</li>
+  <li><span class="n">11</span>Saudiyadan tashqari: qizlar va oʻgʻil bolalar uchun 100% grantlar (dunyo boʻyicha)</li>
+  <li><span class="n">12</span>Hujjatlar roʻyxati va Oʻzbekistonda tayyorlash tartibi</li>
+  <li><span class="n">13</span>Ariza topshirish: qadamma-qadam va muddatlar</li>
+  <li><span class="n">14</span>Qabul xatidan keyin: viza, elchixona, safar, Saudiyada roʻyxatdan oʻtish</li>
+  <li><span class="n">15</span>Koʻp uchraydigan xatolar</li>
+  <li><span class="n">16</span>Oʻzingizni tekshiring: "Men buni mustaqil qila olamanmi?"</li>
+  <li><span class="n">17</span>SIDQ Academy bilan ishlash tartibi va aloqa</li>
+  <li><span class="n">18</span>Manbalar va izoh</li>
+</ol>
+
+<div class="box gold">
+  <p><strong>Qoʻllanmadan qanday foydalanish.</strong> Avval 3-boʻlimdan yoshingiz va bosqichingizga mos talablarni toping. Keyin 5- yoki 6-boʻlim (qiz yoki oʻgʻil bola) va 7-boʻlimdagi jadvaldan 4–6 ta universitet tanlang. 8–10-boʻlimlardan yoʻnalishingizni belgilang. 12–13-boʻlimlar boʻyicha hujjat yigʻib, ariza topshiring. 16-boʻlimdagi testni albatta oʻtkazing.</p>
+</div>
+
+<!-- ================= 1. SIDQ ================= -->
+<div class="section"></div>
+<h2 class="pb" style="margin-top:0">1. SIDQ Academy haqida</h2>
+<p><strong>SIDQ Academy</strong> — Oʻzbekistondagi xalqaro taʼlim konsalting markazi. Biz abituriyentlar va ularning oilalariga xorijdagi davlat universitetlariga <strong>grant asosida</strong> kirishda hujjatdan vizagacha hamroh boʻlamiz. "Sidq" soʻzi arabchada <em>rostgoʻylik, sadoqat</em> degani: biz grant "sotmaymiz", kafolat vaʼda qilmaymiz, lekin har bir arizani qabul komissiyasi koʻzi bilan koʻrib, eng kuchli holatga keltiramiz.</p>
+
+<div class="kpi">
+  <div><b>11</b><span>davlat yoʻnalishi: Saudiya Arabistoni, Turkiya, Italiya, Germaniya, Janubiy Koreya, Xitoy, Polsha, Latviya, Kipr, AQSh, Kanada</span></div>
+  <div><b>3</b><span>bosqich: bakalavr, magistratura, PhD (hamda arab tili tayyorlov instituti)</span></div>
+  <div><b>1</b><span>tamoyil: rasmiy manba va rasmiy eʼlon. Mish-mish va "tanish orqali" yoʻq</span></div>
+</div>
+
+<h3>Nima qilamiz</h3>
+<table>
+  <thead><tr><th style="width:30%">Xizmat</th><th>Nimani oʻz ichiga oladi</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Profil diagnostikasi</strong></td><td>Attestat/diplom ballari, yosh, til darajasi, yoʻnalishga qarab qaysi davlat va universitetlarda real imkoniyat borligini aniqlaymiz. "Orzu / oʻrtacha / zaxira" strategiyasini tuzamiz.</td></tr>
+    <tr><td><strong>Hujjat auditi</strong></td><td>Har bir hujjatni universitet talabiga solishtirib tekshiramiz: muddati, tarjimasi, apostili, skaner sifati, ism-familiya mosligi. Rad etishlarning katta qismi aynan shu bosqichdagi xatolardan.</td></tr>
+    <tr><td><strong>Motivatsion xat, CV, tadqiqot rejasi</strong></td><td>Magistratura va PhD uchun tadqiqot rejasi (research proposal), ilmiy rahbar bilan yozishma, tavsiyanoma tuzilmasi boʻyicha yoʻl-yoʻriq.</td></tr>
+    <tr><td><strong>Ariza topshirish</strong></td><td>Study in Saudi va boshqa platformalarda arizani siz bilan birga, sizning akkauntingizda toʻldiramiz. Parolingiz faqat sizda qoladi.</td></tr>
+    <tr><td><strong>Viza va safar</strong></td><td>Qabul xatidan keyin elchixona hujjatlari, tibbiy koʻrik, chipta, yotoqxona va Saudiyada birinchi haftalar boʻyicha koʻrsatma.</td></tr>
+    <tr><td><strong>Oila bilan muloqot</strong></td><td>Ota-onalar uchun alohida tushuntirish: xavfsizlik, yashash sharoiti, qizlar uchun alohida kampus va yotoqxona tartibi.</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <p><strong>Nega bu qoʻllanma bepul?</strong> Chunki toʻgʻri maʼlumot hammaga tegishli boʻlishi kerak. Qoʻllanmani oʻqib, hujjatlaringizni oʻzingiz yigʻib topshirsangiz, biz xursand boʻlamiz. Agar oʻqib chiqib, "bu jarayon men oʻylagandan murakkab ekan" degan xulosaga kelsangiz, bizga yozing: birinchi maslahat bepul, keyingisi aniq rejaga asoslanadi.</p>
+</div>
+
+<!-- ================= 2. YO'L XARITASI ================= -->
+<div class="section"></div>
+<h2>2. Yoʻl xaritasi</h2>
+<div class="box warn"><p>"100% grant" bor, lekin u tanlov asosida beriladi. Uni hech kim, hech qaysi firma ham kafolatlay olmaydi. Qarorni faqat universitet qabul qiladi.</p></div>
+
+<div class="step"><span class="num">1</span><div><strong>Passport oling va bosqichingizni aniqlang.</strong> Bakalavr, magistratura yoki PhD. Yoshingizni 3-boʻlimdagi chegaralar bilan solishtiring.</div></div>
+<div class="step"><span class="num">2</span><div><strong>Universitet va yoʻnalish tanlang.</strong> 7–10-boʻlimlardan 4–6 ta universitet (1–2 orzu, 2–3 oʻrtacha, 1–2 zaxira). Qizlar 5-boʻlimni, oʻgʻil bolalar 6-boʻlimni oʻqisin.</div></div>
+<div class="step"><span class="num">3</span><div><strong>Attestat/diplom, baholar ilovasi va boshqa hujjatlarni tayyorlang</strong> (12-boʻlim).</div></div>
+<div class="step"><span class="num">4</span><div><strong>Apostil va arab yoki ingliz tiliga rasmiy tarjima</strong> qildiring.</div></div>
+<div class="step"><span class="num">5</span><div><strong>Study in Saudi</strong> platformasida ariza yuboring (13-boʻlim). Bir nechta universitet tanlash mumkin.</div></div>
+<div class="step"><span class="num">6</span><div><strong>Natijani kuting</strong>, holatni platformadan kuzating. Test yoki suhbatga chaqirilsangiz, qatnashing.</div></div>
+<div class="step"><span class="num">7</span><div><strong>Qabul xatidan keyin</strong> viza, chipta va safar (14-boʻlim).</div></div>
+<div class="step"><span class="num">8</span><div><strong>Saudiyada</strong> tibbiy koʻrik, iqoma va universitetda roʻyxatdan oʻtish.</div></div>
+
+<h3>Vaqt jadvali (taxminiy)</h3>
+<table>
+  <thead><tr><th style="width:26%">Davr</th><th>Nima qilinadi</th></tr></thead>
+  <tbody>
+    <tr><td>Sentyabr – dekabr</td><td>Yoʻnalish va universitet tanlash, til (arab/ingliz) ustida ishlash, tavsiyanoma soʻrash, maʼlumotnomalarni olish.</td></tr>
+    <tr><td>Yanvar – mart</td><td>Apostil, tarjima, rangli skanerlash. Motivatsion xat / tadqiqot rejasi. KAUST kabi alohida platformali universitetlarga topshirish (ularning muddati odatda yanvar).</td></tr>
+    <tr><td>Aprel – may</td><td>Study in Saudi asosiy qabuli (2026-yilda 19-aprel – 21-may boʻlgan; 2027-yil sanalari eʼlon qilinishini kuzating).</td></tr>
+    <tr><td>Iyun – avgust</td><td>Natijalar, qabul xati, viza, elchixona, chipta.</td></tr>
+    <tr><td>Avgust – sentyabr</td><td>Saudiyaga yetib borish, roʻyxatdan oʻtish, oʻquv yili boshlanishi.</td></tr>
+  </tbody>
+</table>
+<p class="footnote">Sanalar har yili oʻzgaradi. Universitetlar oʻz platformalarida qoʻshimcha qabul eʼlon qilishi mumkin (masalan, kuzgi qabuldan tashqari bahorgi qabul).</p>
+
+<!-- ================= 3. YOSH VA TALABLAR ================= -->
+<div class="section"></div>
+<h2>3. Yosh chegaralari va umumiy talablar</h2>
+<p>Saudiya Taʼlim vazirligining tashqi grant (external scholarship) qoidalari asosiy chegarani belgilaydi, lekin har bir universitet kengashi oʻz eʼlonida uni qattiqroq yoki yumshoqroq qilishi mumkin. Quyida eng koʻp uchraydigan talablar.</p>
+
+<table>
+  <thead><tr><th style="width:18%">Bosqich</th><th style="width:17%">Yosh chegarasi</th><th>Asosiy talablar</th><th style="width:24%">Izoh</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Arab tili instituti</strong><br><small>(tayyorlov, 1–2 yil)</small></td>
+      <td><strong>17 – 25</strong></td>
+      <td>Oʻrta maʼlumot attestati; arab tilini boshlangʻich yoki oʻrta darajada bilish (ayrimlarida talab yoʻq); tibbiy yaroqlilik.</td>
+      <td>Bitirgach, koʻp universitetlarda bakalavrga oʻtish osonlashadi. Ayrim universitetlar (masalan, Madina) bakalavrga tilsiz qabul qilib, 1-yilni til instituti qiladi.</td>
+    </tr>
+    <tr>
+      <td><strong>Bakalavr</strong></td>
+      <td><strong>17 – 25</strong></td>
+      <td>Attestat (odatda "yaxshi" yoki "juda yaxshi"); attestat olinganiga 5 yildan oshmagan boʻlishi (ayrim universitetlarda 3 yil); aniq fanlar uchun tabiiy-ilmiy yoʻnalish; sudlanmaganlik; tibbiy maʼlumotnoma.</td>
+      <td>Ingliz tilidagi yoʻnalishlar uchun IELTS/TOEFL ustunlik beradi. KAU, KSU kabi universitetlarda bakalavrda SAT yoki ichki test soʻralishi mumkin.</td>
+    </tr>
+    <tr>
+      <td><strong>Magistratura</strong></td>
+      <td><strong>30 gacha</strong><br><small>(ayrim universitetlarda 35 gacha, masalan King Abdulaziz)</small></td>
+      <td>Bakalavr diplomi, GPA kamida "juda yaxshi" (koʻpincha 3.0/4.0 yoki 3.75/5.0 dan yuqori); 2 ta tavsiyanoma; CV; ingliz yoʻnalishlarida IELTS 5.5–6.5 / TOEFL; ayrim yoʻnalishlarda GRE/GMAT; tadqiqot rejasi.</td>
+      <td>Diplom olinganiga 5 yildan oshmagan boʻlishi soʻralishi mumkin. Universitet kengashi yosh chegarasidan istisno berishi mumkin.</td>
+    </tr>
+    <tr>
+      <td><strong>PhD (doktorantura)</strong></td>
+      <td><strong>35 gacha</strong><br><small>(ayrim universitetlarda 40 gacha)</small></td>
+      <td>Magistr diplomi; GPA "juda yaxshi"; batafsil tadqiqot rejasi (research proposal); 2–3 ta tavsiyanoma; ilmiy maqola boʻlsa ustunlik; ingliz tilidagi yoʻnalishlarda IELTS 6.0–6.5.</td>
+      <td>Ilmiy rahbar bilan oldindan yozishib, rozilik olish qabul imkonini sezilarli oshiradi.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Barcha bosqichlar uchun umumiy shartlar</h3>
+<ul>
+  <li>Saudiya Arabistonida yashamayotgan boʻlish (tashqi grant xorijdan kelayotganlar uchun).</li>
+  <li>Saudiyaning boshqa taʼlim muassasasidan grant olmagan va biror Saudiya universitetidan chetlashtirilmagan boʻlish.</li>
+  <li>Tibbiy jihatdan yaroqli, yuqumli kasalliklardan xoli; axloqan sudlanmagan.</li>
+  <li>Grant davrida ish bilan shugʻullanish taqiqlanadi (talabaga faqat oʻqish uchun ruxsat).</li>
+  <li>Hujjatlar universitet talabiga koʻra tasdiqlangan (apostil va/yoki Saudiya elchixonasi tasdigʻi) va tarjima qilingan boʻlishi.</li>
+  <li>Tibbiyot, stomatologiya, farmatsevtika yoʻnalishlari xorijlik grant talabalariga koʻpincha yopiq yoki juda cheklangan (8-boʻlimga qarang).</li>
+</ul>
+
+<div class="box">
+  <p><strong>Yosh boʻyicha amaliy maslahat.</strong> Agar 24–25 yoshda boʻlsangiz, bakalavrga oxirgi imkoniyat shu yil: kutmang. 30 yoshga yaqin magistratura nomzodlari King Abdulaziz (35) kabi yumshoqroq chegarali universitetlarga ham topshirsin. Yosh hisobi odatda ariza muddati oxirgi kuniga yoki oʻquv yili boshiga qarab olinadi: eʼlonni oʻqing.</p>
+</div>
+
+<!-- ================= 4. GRANT NIMANI QOPLAYDI ================= -->
+<h2>4. Toʻliq grant nimani qoplaydi</h2>
+<table>
+  <thead><tr><th style="width:30%">Imtiyoz</th><th>Tafsilot (davlat universitetlari, tashqi grant)</th></tr></thead>
+  <tbody>
+    <tr><td>Oʻqish puli</td><td>Toʻliq bepul.</td></tr>
+    <tr><td>Oylik stipendiya</td><td>Saudiyalik talabalar bilan teng. King Saud universiteti misolida: tabiiy-ilmiy yoʻnalishlarda ~1 000 SAR, gumanitar yoʻnalishlarda ~850 SAR oyiga. Magistratura va PhDda summa yuqoriroq (universitetga bogʻliq). KAUST alohida: magistr uchun yiliga ~20 000 USD, PhD uchun ~25 000–30 000 USD.</td></tr>
+    <tr><td>Yotoqxona</td><td>Universitet kampusida bepul (qizlar uchun alohida, qoʻriqlanadigan kampus/yotoqxona).</td></tr>
+    <tr><td>Tibbiy xizmat</td><td>Universitet klinikasi va shifoxonasida bepul davolanish.</td></tr>
+    <tr><td>Aviachipta</td><td>Har oʻquv yili boshida va oxirida (yoki yiliga bir marta) vataniga borib-kelish chiptasi.</td></tr>
+    <tr><td>Kelganda tayyorlov puli</td><td>Odatda 2 oylik stipendiya miqdorida bir martalik toʻlov.</td></tr>
+    <tr><td>Bitirganda</td><td>Kitob joʻnatish va bitiruv nafaqasi (odatda 3 oylik stipendiya miqdori).</td></tr>
+    <tr><td>Ovqat</td><td>Universitet oshxonasida subsidiyalangan arzon ovqat; ayrim universitetlarda ovqat nafaqasi.</td></tr>
+    <tr><td>Aʼlochilik mukofoti</td><td>Yuqori GPA uchun qoʻshimcha toʻlov (universitetga bogʻliq).</td></tr>
+  </tbody>
+</table>
+<p class="footnote">Aniq summalar universitet eʼlonida beriladi va yillar davomida oʻzgaradi. Xususiy universitetlar (Alfaisal, Effat, Prince Sultan va boshqalar) grantni qisman beradi: ularda yashash xarajati odatda talabaning oʻzida.</p>
+
+<!-- ================= 5. QIZLAR UCHUN ================= -->
+<div class="section"></div>
+<h2 class="pb" style="margin-top:0">5. Qizlar uchun: qaysi universitetlar ochiq va nimani bilish kerak</h2>
+<div class="box girls">
+  <p><strong>Qisqa javob: ha, qizlar Saudiyada 100% grant asosida oʻqiy oladi.</strong> Deyarli barcha yirik davlat universitetlarida alohida ayollar kampusi bor, dunyodagi eng katta ayollar universiteti (Princess Nourah) aynan Riyodda joylashgan, KAUST esa aralash (co-ed) xalqaro kampus. Lekin ikki narsani oldindan bilish shart: <strong>mahram qoidasi</strong> va <strong>har bir universitetning oʻz shartlari</strong>.</p>
+</div>
+
+<h3>Mahram masalasi: halol tushuntirish</h3>
+<p>Saudiya Taʼlim vazirligi qoidalariga koʻra, bir qator davlat universitetlari xorijlik talaba qizdan grant davomida u bilan birga boʻladigan <strong>mahram</strong> (ota, aka-uka, turmush oʻrtogʻi kabi yaqin qarindosh erkak) ni talab qiladi. Universitet eʼlonlarida bu odatda shunday yoziladi: "mahram ham grant olgan, iqomasi bor yoki Saudiyada ishlaydigan boʻlishi kerak". Umm al-Quro, Taibah, Prince Sattam kabi universitetlarning eʼlonlarida bu shart aniq koʻrsatilgan.</p>
+<p>Shu bilan birga, soʻnggi yillardagi islohotlar natijasida vaziyat universitetdan universitetga farq qiladi: <strong>KAUST</strong> mahram talab qilmaydi (xalqaro aralash kampus, oilaviy va yakka talabalar uchun alohida turar joy). <strong>Princess Nourah</strong> universiteti xorijlik qizlar uchun yopiq, qoʻriqlanadigan kampus va yotoqxona taklif qiladi; uning eʼlonlarida mahram sharti alohida taʼkidlanmagan, lekin topshirishdan oldin qabul boʻlimidan yozma tasdiqlab olish shart. Xususiy universitetlar (Effat, Dar Al-Hekma, Alfaisal) mahram talab qilmaydi.</p>
+<div class="box warn"><p><strong>Amaliy qoida:</strong> har bir universitetning joriy yilgi eʼlonida "mahram" soʻzini qidiring. Topilsa, mahramsiz topshirmang: viza bosqichida muammo chiqadi. Topilmasa, platformadagi "savol-javob" yoki universitet qabul boʻlimiga yozib, javobni saqlang. SIDQ Academy bu yozishmani sizning nomingizdan olib boradi.</p></div>
+
+<h3>Qizlar uchun ochiq Saudiya universitetlari</h3>
+<table>
+  <thead><tr><th style="width:28%">Universitet</th><th style="width:13%">Shahar</th><th style="width:17%">Bosqich</th><th>Qizlar uchun nima bor</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Princess Nourah bint Abdulrahman (PNU)</strong></td><td>Riyod</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Dunyodagi eng katta ayollar universiteti (faqat qizlar). Xorijlik qizlar uchun tashqi grant: oʻqish bepul, yotoqxona, tibbiy xizmat, saudiyalik talabalar bilan teng stipendiya. Attestat 5 yildan eski boʻlmasligi kerak. Yoʻnalishlar: tibbiyot va sogʻliqni saqlash fanlari (ayrimlari ochiq), kompyuter fanlari, biznes, dizayn, tillar, taʼlim, ijtimoiy fanlar, shariat.</td></tr>
+    <tr><td><strong>KAUST</strong></td><td>Tuval (Jidda yaqini)</td><td><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Aralash xalqaro kampus, ingliz tilida, mahram yoʻq. Dunyodagi eng saxiy stipendiyalardan biri: magistr ~20 000 USD/yil, PhD ~25 000–30 000 USD/yil + uy-joy + sugʻurta + koʻchib kelish xarajati. Faqat STEM (fan, muhandislik, kompyuter). Rasmiy yosh chegarasi yoʻq.</td></tr>
+    <tr><td><strong>King Saud (KSU)</strong></td><td>Riyod</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Alohida ayollar kampusi. Saudiyaning eng nufuzli universiteti; raqobat yuqori. Deyarli barcha yoʻnalishlar.</td></tr>
+    <tr><td><strong>King Abdulaziz (KAU)</strong></td><td>Jidda</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Alohida ayollar kampusi, yoʻnalishlar juda koʻp. Magistratura uchun yosh 35 gacha, PhD 40 gacha (boshqalardan yumshoqroq).</td></tr>
+    <tr><td><strong>Imom Muhammad ibn Saud (IMSIU)</strong></td><td>Riyod</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Ayollar kampusi bor. Shariat, arab tili, usulud-din, daʼvat, huquq, iqtisod, kompyuter. Islomiy yoʻnalishlarda qizlar uchun eng kuchli variantlardan.</td></tr>
+    <tr><td><strong>Umm al-Quro (UQU)</strong></td><td>Makka</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Ayollar boʻlimi bor. Shariat va arab tilidan tashqari muhandislik, tibbiyot (cheklangan), taʼlim. Eʼlonida mahram sharti bor.</td></tr>
+    <tr><td><strong>Taibah</strong></td><td>Madina</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span></td><td>Erkak va ayollar uchun; xorij attestati bilan Qudurot/Tahsiliy testi soʻralmagan. Eʼlonida mahram sharti bor.</td></tr>
+    <tr><td><strong>Imom Abdurahmon ibn Faysal (IAU)</strong></td><td>Dammam</td><td><span class="tag tg">Bak.</span><span class="tag tg">Mag.</span><span class="tag tg">PhD</span></td><td>Ayollar kampusi; sogʻliqni saqlash fanlari, dizayn, biznes, kompyuter kuchli.</td></tr>
+    <tr><td><strong>Qasim, King Faisal, King Khalid, Jouf, Hail, Tabuk, Jazan, Najran, Taif, Shaqra, Majmaah, Prince Sattam, Bisha, Al-Baha, Shimoliy chegara</strong></td><td>Viloyatlar</td><td><span class="tag tg">Bak.</span><span class="tag tgr">Mag./PhD qisman</span></td><td>Barchasida ayollar boʻlimi bor; raqobat markaziy universitetlarga qaraganda past. Zaxira variant sifatida juda qulay. Mahram sharti universitetga bogʻliq.</td></tr>
+    <tr><td><strong>Effat, Dar Al-Hekma (xususiy, faqat qizlar)</strong></td><td>Jidda</td><td><span class="tag tg">Bak.</span><span class="tag tgr">Mag.</span></td><td>Mahram yoʻq, ingliz tilida, zamonaviy. Grant qisman (oʻqish pulining 25–100%); yashash xarajati oʻzida. 100% grant kamdan-kam.</td></tr>
+  </tbody>
+</table>
+
+<h3>Qizlar uchun eng koʻp tanlanadigan yoʻnalishlar</h3>
+<div class="cols">
+  <div><ul>
+    <li>Shariat, Qurʼon va islomshunoslik, hadis, arab tili va adabiyoti (PNU, IMSIU, UQU, KSU)</li>
+    <li>Taʼlim va pedagogika, maxsus taʼlim, bolalar psixologiyasi</li>
+    <li>Tillar va tarjima: ingliz, arab, xitoy, frantsuz</li>
+    <li>Kompyuter fanlari, axborot tizimlari, kiberxavfsizlik, sunʼiy intellekt (PNU, KAU, KSU, KAUST)</li>
+  </ul></div>
+  <div><ul>
+    <li>Biznes, buxgalteriya, moliya, marketing, islomiy moliya</li>
+    <li>Dizayn, meʼmorchilik, interyer, moda dizayni (PNU, IAU, Effat)</li>
+    <li>Sogʻliqni saqlash fanlari: hamshiralik, laboratoriya, ovqatlanish, jismoniy terapiya (PNU, IAU; cheklangan)</li>
+    <li>Tabiiy fanlar: biologiya, kimyo, matematika, statistika</li>
+  </ul></div>
+</div>
+
+<div class="box girls">
+  <p><strong>Ota-onalar uchun.</strong> Qizlar kampuslari alohida kirish, alohida yotoqxona, qoʻriqlash va universitet transporti bilan taʼminlangan. Yotoqxonaga faqat talaba qizlar kiradi. Universitetlar xalqaro talabalar boʻlimi orqali oila bilan aloqada boʻladi. SIDQ Academy ota-onalar bilan alohida uchrashuv oʻtkazib, savollarga javob beradi.</p>
+</div>
+
+<!-- ================= 6. O'G'IL BOLALAR ================= -->
+<div class="section"></div>
+<h2>6. Oʻgʻil bolalar uchun: eng kuchli yoʻnalishlar</h2>
+<div class="box boys"><p>Oʻgʻil bolalar uchun Saudiyadagi barcha davlat universitetlari ochiq. Tanlov yoʻnalishga bogʻliq: islomiy fanlar va arab tili uchun bir guruh universitet, muhandislik va IT uchun boshqa guruh kuchli.</p></div>
+
+<h3>Islomiy fanlar va arab tili</h3>
+<table>
+  <thead><tr><th style="width:30%">Universitet</th><th>Bilish kerak</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Madina Islom universiteti (IUM)</strong></td><td>Xorijliklar eng koʻp oʻqiydigan universitet; grant amalda erkaklar uchun. Bakalavr 17–25 yosh, attestat 5 yildan eski boʻlmasin. Arab tilini bilmasa, 1–2 yil til instituti. Shariat, hadis, Qurʼon, daʼvat, usulud-din, arab tili bilan birga endi <strong>muhandislik, kompyuter fanlari, tabiiy fanlar</strong> ham bor. Bitiruvchilar Saudiya va dunyo boʻylab tan olinadi.</td></tr>
+    <tr><td><strong>Umm al-Quro (Makka)</strong></td><td>Haramga yaqin; shariat, arab tili, Qurʼon; shuningdek muhandislik va boshqa fakultetlar. Xorijliklar uchun joy cheklangan boʻlishi mumkin.</td></tr>
+    <tr><td><strong>Imom Muhammad ibn Saud (Riyod)</strong></td><td>Shariat, huquq (anzima), usulud-din, arab tili, iqtisod, kompyuter. Ichki va tashqi grant bor. Islomiy iqtisod va moliya kuchli.</td></tr>
+    <tr><td><strong>Qasim, Taibah, King Khalid</strong></td><td>Shariat va arab tilida yaxshi, raqobat pastroq. Zaxira sifatida mos.</td></tr>
+  </tbody>
+</table>
+
+<h3>Muhandislik, IT, tabiiy fanlar va biznes</h3>
+<table>
+  <thead><tr><th style="width:30%">Universitet</th><th>Bilish kerak</th></tr></thead>
+  <tbody>
+    <tr><td><strong>KFUPM (Dahron)</strong></td><td>Saudiyaning eng kuchli texnik universiteti: neft-gaz, kimyoviy, mexanika, elektr, kompyuter muhandisligi, sunʼiy intellekt. Xorijdan kelgan talabalar uchun oʻqish puli olinmaydi (toʻliq grant). Talab juda yuqori: SAT/ichki test, kuchli matematika. Magistratura/PhD uchun alohida stipendiyali dastur.</td></tr>
+    <tr><td><strong>KAUST (Tuval)</strong></td><td>Faqat magistratura va PhD, ingliz tilida, dunyo reytingida yuqori. Magistr ~20 000 USD/yil, PhD ~25 000–30 000 USD/yil stipendiya + uy + sugʻurta. Kuchli GPA, IELTS/TOEFL, GRE (tavsiya), tadqiqot tajribasi kerak. Qabul muddati Study in Saudiʼdan alohida (kuzgi qabul uchun odatda yanvar boshi).</td></tr>
+    <tr><td><strong>King Saud (Riyod)</strong></td><td>Eng keng yoʻnalishlar; muhandislik, kompyuter, biznes, fan. Raqobat yuqori, lekin joy koʻp.</td></tr>
+    <tr><td><strong>King Abdulaziz (Jidda)</strong></td><td>Dengiz fanlari, kon muhandisligi, aviatsiya, muhandislik, IT, iqtisod. Yosh chegarasi yumshoqroq.</td></tr>
+    <tr><td><strong>Imom Abdurahmon ibn Faysal (Dammam)</strong></td><td>Muhandislik, meʼmorchilik, kompyuter, biznes.</td></tr>
+    <tr><td><strong>Saudiya Elektron universiteti</strong></td><td>Aralash (onlayn + auditoriya) taʼlim; xorijdan toʻliq grant berilishini topshirishdan oldin aniqlang.</td></tr>
+  </tbody>
+</table>
+
+<div class="box boys">
+  <p><strong>Strategiya.</strong> Bitta nomli universitet bilan cheklanmang: 1–2 orzu (KFUPM, KSU, IUM), 2–3 oʻrtacha (KAU, IMSIU, UQU, IAU), 1–2 zaxira (Qasim, King Faisal, Taibah, Jouf). Har bir ariza uchun yoʻnalish attestatingizga mos boʻlsin: tabiiy-ilmiy attestat bilan shariatga, gumanitar attestat bilan muhandislikka topshirish rad etilishga olib keladi.</p>
+</div>
+
+<!-- ================= 7. TO'LIQ JADVAL ================= -->
+<div class="section"></div>
+<h2>7. Saudiya universitetlari: toʻliq jadval</h2>
+<p>Belgilar: <span class="tag tg">B</span> bakalavr, <span class="tag tg">M</span> magistratura, <span class="tag tg">D</span> PhD, <span class="tag tg">A</span> arab tili instituti. <span class="tag tp">Qizlar</span> xorijlik qizlar uchun ochiq, <span class="tag tb">Oʻgʻil</span> oʻgʻil bolalar uchun ochiq.</p>
+<table>
+  <thead><tr><th style="width:27%">Universitet</th><th style="width:12%">Shahar</th><th style="width:15%">Bosqich</th><th style="width:16%">Kim uchun</th><th>Kuchli tomoni / izoh</th></tr></thead>
+  <tbody>
+    <tr><td>King Saud (KSU)</td><td>Riyod</td><td>B M D A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Eng nufuzli; barcha yoʻnalishlar; raqobat yuqori</td></tr>
+    <tr><td>King Abdulaziz (KAU)</td><td>Jidda</td><td>B M D A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Yoʻnalishlar koʻp; M 35, D 40 yoshgacha</td></tr>
+    <tr><td>KFUPM</td><td>Dahron</td><td>B M D</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Muhandislik, neft-gaz, IT; qizlar 2021-yildan qabul qilinadi; talab juda yuqori</td></tr>
+    <tr><td>KAUST</td><td>Tuval</td><td>M D</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>STEM, ingliz tili, eng yuqori stipendiya, mahram yoʻq</td></tr>
+    <tr><td>Imom Muhammad ibn Saud (IMSIU)</td><td>Riyod</td><td>B M D A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Shariat, huquq, arab tili, iqtisod; ichki va tashqi grant</td></tr>
+    <tr><td>Madina Islom universiteti (IUM)</td><td>Madina</td><td>B M D A</td><td><span class="tag tb">Oʻgʻil</span></td><td>Xorijliklar uchun eng mashhur; shariat + endi muhandislik va IT; amalda erkaklar uchun</td></tr>
+    <tr><td>Umm al-Quro (UQU)</td><td>Makka</td><td>B M D A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Haram yaqini; shariat, arab tili, muhandislik; joy cheklangan; mahram sharti</td></tr>
+    <tr><td>Princess Nourah (PNU)</td><td>Riyod</td><td>B M D A</td><td><span class="tag tp">Qizlar</span></td><td>Faqat qizlar; dunyodagi eng katta ayollar universiteti; keng yoʻnalishlar</td></tr>
+    <tr><td>Taibah</td><td>Madina</td><td>B M A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Qudurot testi soʻralmagan; mahram sharti; attestat 3 yildan eski emas</td></tr>
+    <tr><td>Imom Abdurahmon ibn Faysal (IAU)</td><td>Dammam</td><td>B M D</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Sogʻliqni saqlash fanlari, dizayn, muhandislik, biznes</td></tr>
+    <tr><td>Qasim</td><td>Burayda</td><td>B M D A</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Shariat, arab tili, tibbiyot fanlari (cheklangan); raqobat past</td></tr>
+    <tr><td>King Faisal (KFU)</td><td>Al-Ahso</td><td>B M D</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Qishloq xoʻjaligi, veterinariya, biznes, taʼlim</td></tr>
+    <tr><td>King Khalid (KKU)</td><td>Abho</td><td>B M D</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Shariat, tillar, muhandislik, IT</td></tr>
+    <tr><td>Jidda universiteti</td><td>Jidda</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Tashqi grant bor; yoʻnalishlarni platformadan tekshiring</td></tr>
+    <tr><td>Jouf, Hail, Tabuk, Shimoliy chegara</td><td>Shimol</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Zaxira varianti; raqobat past; shariat, taʼlim, IT, muhandislik</td></tr>
+    <tr><td>Jazan, Najran, Bisha, Al-Baha</td><td>Janub</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Zaxira varianti; taʼlim, tillar, fan, muhandislik</td></tr>
+    <tr><td>Taif, Shaqra, Majmaah, Prince Sattam</td><td>Markaz/Gʻarb</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Zaxira varianti; taʼlim, biznes, IT; Prince Sattam eʼlonida mahram sharti</td></tr>
+    <tr><td>Saudiya Elektron universiteti</td><td>Riyod + filiallar</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Aralash taʼlim; xorijdan toʻliq grant berilishini aniqlang</td></tr>
+    <tr><td>Alfaisal, Prince Sultan, Prince Mohammad bin Fahd (xususiy)</td><td>Riyod, Xobar</td><td>B M</td><td><span class="tag tp">Qizlar</span><span class="tag tb">Oʻgʻil</span></td><td>Ingliz tilida, aralash; grant qisman (25–100% oʻqish puli), yashash oʻzida</td></tr>
+    <tr><td>Effat, Dar Al-Hekma (xususiy)</td><td>Jidda</td><td>B M</td><td><span class="tag tp">Qizlar</span></td><td>Faqat qizlar; mahram yoʻq; grant qisman</td></tr>
+  </tbody>
+</table>
+<p class="footnote">Study in Saudi platformasida yigirmadan ortiq davlat universiteti ishtirok etadi; roʻyxat har yil yangilanadi. Bir arizada bir nechta universitet va yoʻnalish tanlash mumkin (platforma ruxsat bergan miqdorda).</p>
+
+<!-- ================= 8. BAKALAVR YO'NALISHLARI ================= -->
+<div class="section"></div>
+<h2>8. Bakalavr: Saudiyada oʻqish mumkin boʻlgan barcha taʼlim yoʻnalishlari</h2>
+<p>Quyida Saudiya davlat universitetlarida xorijlik grant talabalariga ochiq boʻlgan bakalavr yoʻnalishlari fakultetlar boʻyicha jamlangan. Har bir universitetda hammasi boʻlmaydi: yoʻnalishni 7-boʻlimdagi jadval va universitet eʼloni bilan solishtiring.</p>
+
+<table>
+  <thead><tr><th style="width:24%">Fakultet / soha</th><th>Yoʻnalishlar</th><th style="width:19%">Qaysi universitetlarda kuchli</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Shariat va islomiy fanlar</strong></td><td>Shariat (fiqh va usul); Usulud-din (aqida, tafsir, hadis); Qurʼoni karim va islomiy fanlar (hifz sharti bilan Qurʼon fakulteti); Hadis va hadis fanlari; Daʼvat va diniy maʼrifat; Islom tarixi va sivilizatsiyasi; Qiyosiy fiqh; Islomiy huquq va sud ishi</td><td>IUM, UQU, IMSIU, KSU, Qasim, PNU (qizlar), Taibah</td></tr>
+    <tr><td><strong>Arab tili</strong></td><td>Arab tili va adabiyoti; Arab tili (boshqa tilda soʻzlashuvchilar uchun); Tilshunoslik; Balogʻat va tanqid; Arab tili oʻqituvchiligi</td><td>IUM, UQU, IMSIU, KSU, PNU, KAU</td></tr>
+    <tr><td><strong>Huquq va siyosat</strong></td><td>Huquq (anzima/qonunchilik); Siyosatshunoslik; Xalqaro munosabatlar; Davlat boshqaruvi</td><td>IMSIU, KSU, KAU, PNU</td></tr>
+    <tr><td><strong>Biznes va iqtisod</strong></td><td>Biznes boshqaruvi; Buxgalteriya; Moliya; Islomiy bank ishi va moliya; Iqtisod; Marketing; Boshqaruv axborot tizimlari (MIS); Inson resurslari; Logistika va taʼminot zanjiri; Tadbirkorlik; Sugʻurta; Koʻchmas mulk</td><td>KSU, KAU, IMSIU, IAU, PNU, KFUPM (biznes), Alfaisal</td></tr>
+    <tr><td><strong>Muhandislik</strong></td><td>Qurilish; Mexanika; Elektr; Elektronika va aloqa; Kimyoviy; Sanoat va tizimlar; Neft va gaz; Kon; Aerokosmik/aviatsiya; Kompyuter muhandisligi; Mexatronika; Materialshunoslik; Atrof-muhit; Dengiz muhandisligi; Yadroviy va qayta tiklanuvchi energiya; Biotibbiyot muhandisligi; Geodeziya va geomatika</td><td>KFUPM, KSU, KAU, UQU, IAU, Taibah, Qasim, KKU</td></tr>
+    <tr><td><strong>Meʼmorchilik va dizayn</strong></td><td>Meʼmorchilik; Shaharsozlik va rejalashtirish; Interyer dizayni; Grafik dizayn; Moda va toʻqimachilik dizayni; Sanoat dizayni; Landshaft</td><td>KSU, KAU, IAU, PNU, Effat, Dar Al-Hekma</td></tr>
+    <tr><td><strong>Kompyuter va axborot</strong></td><td>Kompyuter fanlari; Axborot texnologiyalari; Axborot tizimlari; Dasturiy injiniring; Kiberxavfsizlik; Sunʼiy intellekt; Maʼlumotlar fani; Tarmoqlar; Kompyuter grafikasi va multimedia</td><td>KSU, KAU, KFUPM, IMSIU, PNU, IAU, IUM (yangi), Saudiya Elektron</td></tr>
+    <tr><td><strong>Tabiiy fanlar</strong></td><td>Matematika; Statistika; Fizika; Kimyo; Biologiya; Biokimyo; Mikrobiologiya; Geologiya; Geofizika; Astronomiya; Dengiz fanlari (KAU); Atrof-muhit fanlari</td><td>KSU, KAU, KFUPM, UQU, IUM, Qasim</td></tr>
+    <tr><td><strong>Qishloq xoʻjaligi va oziq-ovqat</strong></td><td>Agronomiya; Oziq-ovqat fanlari va texnologiyasi; Hayvonot xoʻjaligi; Veterinariya; Oʻsimliklarni himoya qilish; Suv resurslari; Qishloq xoʻjaligi iqtisodiyoti</td><td>KSU, KFU, Qasim, Jazan</td></tr>
+    <tr><td><strong>Taʼlim</strong></td><td>Boshlangʻich taʼlim; Maktabgacha taʼlim; Maxsus taʼlim; Islomiy taʼlim oʻqituvchiligi; Fan oʻqituvchiligi; Taʼlim texnologiyalari; Psixologiya; Taʼlim boshqaruvi</td><td>Barcha universitetlarda, ayniqsa PNU, UQU, KSU, Taibah, KFU</td></tr>
+    <tr><td><strong>Gumanitar va ijtimoiy fanlar</strong></td><td>Tarix; Geografiya va GIS; Sotsiologiya; Ijtimoiy ish; Psixologiya; Falsafa; Arxeologiya va turizm; Kutubxona va axborot fanlari</td><td>KSU, KAU, IMSIU, PNU, UQU</td></tr>
+    <tr><td><strong>Tillar va tarjima</strong></td><td>Ingliz tili va adabiyoti; Ingliz tili tarjimasi; Frantsuz, nemis, xitoy, yapon, ispan, turk, fors, ibroniy tillari; Tarjimonlik</td><td>KSU, KAU, IMSIU, PNU, IAU</td></tr>
+    <tr><td><strong>OAV va kommunikatsiya</strong></td><td>Jurnalistika; Jamoatchilik bilan aloqalar; Reklama; Radio-TV va raqamli media; Grafik kommunikatsiya</td><td>KSU, KAU, IMSIU, PNU</td></tr>
+    <tr><td><strong>Turizm va mehmondoʻstlik</strong></td><td>Turizm boshqaruvi; Mehmonxona boshqaruvi; Tadbirlar boshqaruvi; Haj va umra xizmatlari boshqaruvi (UQU)</td><td>UQU, KAU, KSU, Taibah</td></tr>
+    <tr><td><strong>Sport va jismoniy tarbiya</strong></td><td>Jismoniy tarbiya; Sport fanlari; Sport boshqaruvi</td><td>KSU, KAU, Taibah, UQU</td></tr>
+    <tr><td><strong>Sogʻliqni saqlash fanlari</strong> <span class="tag ty">cheklangan</span></td><td>Hamshiralik; Tibbiy laboratoriya; Rentgenologiya; Jismoniy terapiya; Ovqatlanish va dietologiya; Jamoat salomatligi; Sogʻliqni saqlash boshqaruvi; Tibbiy axborot</td><td>PNU, IAU, KSU, KAU, UQU, Qasim (joy kam)</td></tr>
+    <tr><td><strong>Tibbiyot, stomatologiya, farmatsevtika</strong> <span class="tag ty">koʻpincha yopiq</span></td><td>Davolash ishi; Stomatologiya; Farmatsevtika (PharmD)</td><td>Tashqi grant talabalariga odatda berilmaydi; ayrim universitetlarda juda kam joy. "Tibbiyotga 100% grant" vaʼda qilgan odamga ishonmang.</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <p><strong>Attestat yoʻnalishi bilan moslik.</strong> Muhandislik, kompyuter, tabiiy fanlar, sogʻliqni saqlash uchun tabiiy-ilmiy yoʻnalish attestati (matematika, fizika, kimyo, biologiya ballari) kerak. Shariat, arab tili, huquq, biznes, gumanitar yoʻnalishlar uchun har qanday attestat qabul qilinadi, lekin arab tili bilimi (yoki til instituti) talab etiladi.</p>
+</div>
+
+<!-- ================= 9. MAGISTRATURA ================= -->
+<div class="section"></div>
+<h2>9. Magistratura: taʼlim yoʻnalishlari</h2>
+<p>Magistratura (1,5–2 yil) xorijliklar uchun bakalavrga qaraganda joy koʻproq va raqobat tadqiqot rejasi sifatiga bogʻliq. Koʻp dasturlar ingliz tilida (ayniqsa KAUST, KFUPM, KSU, KAU), shariat va arab tili yoʻnalishlari arab tilida.</p>
+
+<table>
+  <thead><tr><th style="width:24%">Soha</th><th>Magistratura yoʻnalishlari</th><th style="width:19%">Qaysi universitetlar</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Shariat va islomiy fanlar</strong></td><td>Fiqh; Usul al-fiqh; Qiyosiy fiqh; Aqida; Tafsir va Qurʼon fanlari; Hadis va uning fanlari; Daʼvat va ehtisob; Islom tarixi; Islomiy iqtisod; Islomiy moliya va bank ishi; Sud va vakolat (qazo); Zamonaviy fiqhiy masalalar</td><td>IUM, UQU, IMSIU, KSU, Qasim, PNU</td></tr>
+    <tr><td><strong>Arab tili va tilshunoslik</strong></td><td>Arab tili va adabiyoti; Amaliy tilshunoslik; Arab tilini boshqa tilda soʻzlashuvchilarga oʻqitish; Balogʻat; Nahv va sarf; Qiyosiy adabiyot</td><td>IUM, UQU, IMSIU, KSU, PNU, KAU</td></tr>
+    <tr><td><strong>Huquq</strong></td><td>Xususiy huquq; Jamoat huquqi; Xalqaro huquq; Tijorat huquqi; Jinoyat huquqi; Islomiy va qiyosiy huquq</td><td>IMSIU, KSU, KAU, PNU</td></tr>
+    <tr><td><strong>Biznes va iqtisod</strong></td><td>MBA; Buxgalteriya; Moliya; Islomiy moliya; Iqtisod; Marketing; Inson resurslari; Loyiha boshqaruvi; Taʼminot zanjiri va logistika; Biznes analitikasi; Tadbirkorlik va innovatsiya; Sogʻliqni saqlash boshqaruvi (MHA)</td><td>KSU, KAU, KFUPM, IMSIU, IAU, PNU, Alfaisal, Prince Sultan</td></tr>
+    <tr><td><strong>Muhandislik</strong></td><td>Qurilish va tuzilmalar; Transport; Suv resurslari va gidravlika; Mexanika; Issiqlik va energiya; Elektr quvvati; Aloqa va signal; Boshqaruv va robototexnika; Kimyoviy; Neft va gaz; Geotexnika; Materialshunoslik; Sanoat va tizimlar muhandisligi; Atrof-muhit muhandisligi; Qayta tiklanuvchi energiya; Yadroviy muhandislik; Aerokosmik; Biotibbiyot muhandisligi; Dengiz muhandisligi</td><td>KFUPM, KAUST, KSU, KAU, UQU, IAU, Taibah</td></tr>
+    <tr><td><strong>Kompyuter va axborot</strong></td><td>Kompyuter fanlari; Sunʼiy intellekt; Mashinali oʻrganish; Maʼlumotlar fani va analitika; Kiberxavfsizlik; Dasturiy injiniring; Axborot tizimlari; Tarmoqlar va bulutli hisoblash; Inson-kompyuter oʻzaro taʼsiri; Bioinformatika</td><td>KAUST, KFUPM, KSU, KAU, IMSIU, PNU, IAU, Saudiya Elektron</td></tr>
+    <tr><td><strong>Tabiiy fanlar</strong></td><td>Matematika; Amaliy matematika; Statistika; Fizika; Amaliy fizika; Kimyo; Biokimyo; Biologiya; Mikrobiologiya; Biotexnologiya; Nanotexnologiya; Geologiya; Geofizika; Dengiz fanlari; Atrof-muhit fanlari; Astronomiya va kosmik fanlar</td><td>KAUST, KSU, KAU, KFUPM, UQU, PNU</td></tr>
+    <tr><td><strong>Qishloq xoʻjaligi va oziq-ovqat</strong></td><td>Oziq-ovqat fanlari; Oʻsimlikshunoslik; Tuproqshunoslik; Suv va irrigatsiya; Hayvonot va parrandachilik; Veterinariya fanlari; Qishloq xoʻjaligi iqtisodi</td><td>KSU, KFU, Qasim, KAUST (oʻsimlik fanlari)</td></tr>
+    <tr><td><strong>Taʼlim va psixologiya</strong></td><td>Oʻquv dasturi va oʻqitish metodikasi; Taʼlim texnologiyalari; Taʼlim boshqaruvi va rahbarlik; Maxsus taʼlim; Maktabgacha taʼlim; Taʼlim psixologiyasi; Konsalting psixologiyasi; Taʼlimda oʻlchov va baholash; Islomiy taʼlim</td><td>KSU, UQU, IMSIU, PNU, KAU, KFU, Taibah</td></tr>
+    <tr><td><strong>Gumanitar va ijtimoiy fanlar</strong></td><td>Tarix; Geografiya va GIS; Sotsiologiya; Ijtimoiy ish; Psixologiya; Siyosatshunoslik; Xalqaro munosabatlar; Davlat boshqaruvi; Kutubxona va axborot fanlari; Arxeologiya va meros boshqaruvi</td><td>KSU, KAU, IMSIU, PNU, UQU</td></tr>
+    <tr><td><strong>Tillar va tarjima</strong></td><td>Ingliz tili va adabiyoti; Amaliy tilshunoslik (TESOL); Tarjima; Qiyosiy adabiyot; Xitoy, frantsuz tillari</td><td>KSU, KAU, IMSIU, PNU, IAU</td></tr>
+    <tr><td><strong>OAV</strong></td><td>Ommaviy kommunikatsiya; Raqamli media; Jamoatchilik bilan aloqalar; Strategik kommunikatsiya</td><td>KSU, IMSIU, KAU, PNU</td></tr>
+    <tr><td><strong>Meʼmorchilik va dizayn</strong></td><td>Meʼmorchilik; Shaharsozlik va mintaqaviy rejalashtirish; Interyer dizayni; Islomiy meʼmorchilik; Barqaror dizayn</td><td>KSU, KAU, IAU, PNU, Effat</td></tr>
+    <tr><td><strong>Sogʻliqni saqlash fanlari</strong> <span class="tag ty">cheklangan</span></td><td>Jamoat salomatligi (MPH); Epidemiologiya; Hamshiralik; Klinik ovqatlanish; Jismoniy terapiya; Tibbiy laboratoriya; Sogʻliqni saqlash informatikasi; Bioetika</td><td>KSU, KAU, IAU, PNU, UQU, Alfaisal</td></tr>
+    <tr><td><strong>Turizm va mehmondoʻstlik</strong></td><td>Turizm boshqaruvi; Haj va umra xizmatlari; Tadbirlar boshqaruvi</td><td>UQU, KAU, KSU</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <p><strong>Magistratura uchun hal qiluvchi hujjatlar:</strong> tadqiqot rejasi (2–5 bet: muammo, maqsad, metod, kutilgan natija, adabiyotlar), 2 ta ilmiy tavsiyanoma, GPA koʻrsatilgan diplom ilovasi, IELTS/TOEFL (ingliz yoʻnalishlari), CV. Ilmiy rahbar bilan oldindan elektron yozishma va uning qiziqishi qabul imkonini bir necha barobar oshiradi.</p>
+</div>
+
+<!-- ================= 10. PHD ================= -->
+<div class="section"></div>
+<h2>10. PhD (doktorantura): taʼlim yoʻnalishlari</h2>
+<p>PhD (3–5 yil) ilmiy rahbar va tadqiqot mavzusiga qurilgan. Yosh chegarasi 35 (ayrim universitetlarda 40). KAUST, KFUPM, KSU, KAU xalqaro darajadagi laboratoriyalar va ilmiy nashrlarga ega; shariat va arab tili boʻyicha IUM, UQU, IMSIU dunyo miqyosida tan olinadi.</p>
+
+<table>
+  <thead><tr><th style="width:24%">Soha</th><th>PhD yoʻnalishlari va tadqiqot sohalari</th><th style="width:19%">Qaysi universitetlar</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Shariat va islomiy fanlar</strong></td><td>Fiqh va usul al-fiqh; Aqida va zamonaviy oqimlar; Tafsir va Qurʼon fanlari; Hadis; Daʼvat; Islom tarixi va sivilizatsiyasi; Islomiy iqtisod va moliya; Qiyosiy din; Sud va qazo tizimi</td><td>IUM, UQU, IMSIU, KSU, Qasim, PNU</td></tr>
+    <tr><td><strong>Arab tili</strong></td><td>Arab tili va adabiyoti; Tilshunoslik; Amaliy tilshunoslik; Balogʻat va tanqid; Arab tilini oʻqitish metodikasi</td><td>IUM, UQU, IMSIU, KSU, PNU</td></tr>
+    <tr><td><strong>Huquq va siyosat</strong></td><td>Xususiy va jamoat huquqi; Xalqaro huquq; Siyosatshunoslik; Davlat boshqaruvi</td><td>IMSIU, KSU, KAU</td></tr>
+    <tr><td><strong>Biznes va iqtisod</strong></td><td>Biznes boshqaruvi (PhD/DBA); Moliya; Buxgalteriya; Iqtisod; Marketing; Boshqaruv; Islomiy moliya</td><td>KSU, KAU, KFUPM, IMSIU, IAU</td></tr>
+    <tr><td><strong>Muhandislik</strong> <span class="tag tg">KAUST kuchli</span></td><td>Kimyoviy muhandislik; Mexanika; Elektr va kompyuter muhandisligi; Qurilish va atrof-muhit; Materialshunoslik va muhandisligi; Neft muhandisligi; Yer fanlari va muhandisligi; Dengiz fanlari; Bioinjiniring; Energiya tizimlari; Suvni tozalash va opreslash; Robototexnika va avtonom tizimlar</td><td>KAUST, KFUPM, KSU, KAU, UQU, IAU</td></tr>
+    <tr><td><strong>Kompyuter fanlari</strong></td><td>Sunʼiy intellekt va mashinali oʻrganish; Kompyuter koʻrishi; Tabiiy tilni qayta ishlash; Kiberxavfsizlik va kriptografiya; Katta maʼlumotlar; Yuqori unumli hisoblash; Bioinformatika va hisoblash biologiyasi; Dasturiy injiniring; Tarmoqlar</td><td>KAUST, KFUPM, KSU, KAU, IMSIU, PNU</td></tr>
+    <tr><td><strong>Tabiiy fanlar</strong></td><td>Amaliy matematika va hisoblash fanlari; Statistika; Fizika va amaliy fizika; Kimyo; Biofan (molekulyar biologiya, genetika, mikrobiologiya); Oʻsimlik fanlari; Dengiz fanlari; Atrof-muhit fanlari va muhandisligi; Geologiya va geofizika; Nanotexnologiya</td><td>KAUST, KSU, KAU, KFUPM, UQU, PNU</td></tr>
+    <tr><td><strong>Qishloq xoʻjaligi va oziq-ovqat</strong></td><td>Oziq-ovqat fanlari; Oʻsimliklarni himoya qilish; Tuproq va suv; Hayvonot ishlab chiqarishi; Veterinariya; Choʻl qishloq xoʻjaligi</td><td>KSU, KFU, Qasim, KAUST</td></tr>
+    <tr><td><strong>Taʼlim va psixologiya</strong></td><td>Oʻquv dasturi va oʻqitish; Taʼlim boshqaruvi; Taʼlim texnologiyalari; Maxsus taʼlim; Taʼlim psixologiyasi; Oʻlchov va baholash; Oliy taʼlim siyosati</td><td>KSU, UQU, IMSIU, PNU, KAU, Taibah</td></tr>
+    <tr><td><strong>Gumanitar va ijtimoiy fanlar</strong></td><td>Tarix; Geografiya; Sotsiologiya; Ijtimoiy ish; Psixologiya; Kutubxona va axborot fanlari; OAV va kommunikatsiya</td><td>KSU, KAU, IMSIU, UQU, PNU</td></tr>
+    <tr><td><strong>Tillar</strong></td><td>Ingliz tilshunosligi va adabiyoti; Tarjimashunoslik; Amaliy tilshunoslik</td><td>KSU, KAU, IMSIU, PNU</td></tr>
+    <tr><td><strong>Meʼmorchilik va shaharsozlik</strong></td><td>Meʼmorchilik; Shaharsozlik va mintaqaviy rejalashtirish; Barqaror qurilgan muhit</td><td>KSU, KAU, IAU</td></tr>
+    <tr><td><strong>Sogʻliqni saqlash fanlari</strong> <span class="tag ty">cheklangan</span></td><td>Jamoat salomatligi va epidemiologiya; Hamshiralik; Klinik ovqatlanish; Reabilitatsiya fanlari; Tibbiy mikrobiologiya; Sogʻliqni saqlash informatikasi</td><td>KSU, KAU, IAU, PNU, UQU</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <p><strong>PhD uchun hal qiluvchi omillar:</strong> (1) aniq va amalga oshsa boʻladigan tadqiqot rejasi; (2) oʻsha universitetdagi professor bilan oldindan kelishuv; (3) ilmiy maqola yoki konferensiya tezislari; (4) kuchli ingliz tili (KAUST uchun IELTS 6.5+/TOEFL 79+, GRE tavsiya etiladi); (5) magistr GPA. KAUST qabuli Study in Saudiʼdan alohida va yiliga ikki marta (kuz va bahor).</p>
+</div>
+
+<!-- ================= 11. DUNYO ================= -->
+<div class="section"></div>
+<h2>11. Saudiyadan tashqari: qizlar va oʻgʻil bolalar uchun 100% grantlar</h2>
+<p>Quyidagi dasturlar oʻqish puli, yashash va oylik stipendiyani toʻliq yoki deyarli toʻliq qoplaydi va <strong>qizlar hamda oʻgʻil bolalar uchun teng ochiq</strong>. Barchasi davlat yoki davlat tomonidan moliyalashtiriladigan dasturlar; SIDQ Academy ularning koʻpchiligi bilan bevosita ishlaydi. Summalar taxminiy va har yil yangilanadi.</p>
+
+<h3>Islom dunyosi va Yaqin Sharq</h3>
+<table>
+  <thead><tr><th style="width:20%">Dastur / universitet</th><th style="width:15%">Bosqich va yosh</th><th>Nimani qoplaydi</th><th style="width:22%">Izoh</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Türkiye Bursları</strong> (Turkiya)</td><td>Bak. 21 gacha<br>Mag. 30 gacha<br>PhD 35 gacha</td><td>Oʻqish puli, yotoqxona, oylik stipendiya (bosqichga qarab), tibbiy sugʻurta, aviachipta, 1 yil turk tili kursi. </td><td>Ariza: yanvar–fevral. Qizlar uchun toʻliq ochiq, mahram yoʻq. Ilohiyot (ilahiyat) fakultetlari ham bor. Oʻzbekistonliklar koʻp yutadi.</td></tr>
+    <tr><td><strong>Al-Azhar universiteti</strong> (Misr)</td><td>Bak., Mag., PhD; yosh odatda 25/30/35</td><td>Oʻqish puli, yotoqxona (xorijliklar shaharchasi), oylik stipendiya; islomiy fanlar, arab tili, tibbiyot va boshqalar.</td><td>Qizlar uchun alohida "Kulliyat al-Banot" (qizlar fakultetlari). Ariza Misr Diniy ishlar vazirligi / Al-Azhar xalqaro talabalar portali va Oʻzbekiston Musulmonlar idorasi orqali.</td></tr>
+    <tr><td><strong>Qatar universiteti</strong> (Doha)</td><td>Bak., Mag., PhD</td><td>Oʻqish puli, yotoqxona, yillik aviachipta, kitob nafaqasi (toʻliq grant).</td><td>Shariat, muhandislik, biznes, tibbiyot (cheklangan). Qizlar uchun alohida kampus. Ariza: fevral–mart.</td></tr>
+    <tr><td><strong>Hamad Bin Khalifa (HBKU)</strong> (Doha)</td><td>Mag., PhD</td><td>Oʻqish puli, oylik stipendiya, uy-joy, sugʻurta, chipta.</td><td>Islomshunoslik, sunʼiy intellekt, kiberxavfsizlik, barqaror energiya, jamoat siyosati. Aralash kampus, ingliz tilida.</td></tr>
+    <tr><td><strong>Khalifa University</strong> (Abu-Dabi)</td><td>Bak., Mag., PhD</td><td>Oʻqish puli, oylik stipendiya, uy-joy, sugʻurta (ayniqsa magistratura/PhD).</td><td>Muhandislik, fan, tibbiyot. Aralash, ingliz tilida.</td></tr>
+    <tr><td><strong>MBZUAI</strong> (Abu-Dabi)</td><td>Mag., PhD</td><td>Oʻqish puli, oylik stipendiya, uy-joy, sugʻurta.</td><td>Faqat sunʼiy intellekt (ML, kompyuter koʻrishi, NLP, robototexnika). Dunyo boʻyicha eng saxiy AI granti.</td></tr>
+    <tr><td><strong>Bruney</strong> (UBD, UNISSA, UTB)</td><td>Bak., Mag., PhD; odatda 18–25 bak., 35 gacha mag./PhD</td><td>Oʻqish puli, oylik stipendiya, yotoqxona, chipta, tibbiy xizmat (Bruney hukumati granti).</td><td>UNISSA: islomiy fanlar (qizlar uchun ochiq). Ariza: dekabr–fevral.</td></tr>
+    <tr><td><strong>Malayziya</strong> (IIUM, MIS)</td><td>Mag., PhD (MIS 40 gacha); IIUM bak. ham</td><td>MIS: oʻqish puli + oylik stipendiya. IIUM: ichki grantlar.</td><td>IIUM: islomiy fanlar + zamonaviy fanlar ingliz tilida, qizlar uchun toʻliq ochiq.</td></tr>
+    <tr><td><strong>Iordaniya, Marokash, Kuvayt</strong></td><td>Bak., Mag.</td><td>Davlatlararo kvota grantlari (oʻqish puli + stipendiya).</td><td>Shariat va arab tili. Oʻzbekiston Musulmonlar idorasi va Taʼlim vazirligi eʼlonlarini kuzating.</td></tr>
+  </tbody>
+</table>
+
+<h3>Osiyo</h3>
+<table>
+  <thead><tr><th style="width:20%">Dastur</th><th style="width:15%">Bosqich va yosh</th><th>Nimani qoplaydi</th><th style="width:22%">Izoh</th></tr></thead>
+  <tbody>
+    <tr><td><strong>GKS</strong> (Janubiy Koreya)</td><td>Bak. 25 gacha<br>Mag./PhD 40 gacha</td><td>Oʻqish puli, oylik stipendiya (~900 000–1 000 000 KRW), chipta, sugʻurta, 1 yil koreys tili, kelish puli.</td><td>Ariza: bak. sentyabr–oktyabr, mag./PhD fevral–mart. Elchixona yoki universitet yoʻli.</td></tr>
+    <tr><td><strong>CSC</strong> (Xitoy hukumati)</td><td>Bak. 25 gacha<br>Mag. 35 gacha<br>PhD 40 gacha</td><td>Oʻqish puli, yotoqxona, oylik stipendiya (~2 500 / 3 000 / 3 500 CNY), sugʻurta.</td><td>Ariza: dekabr–aprel. Ingliz tilidagi dasturlar koʻp. "Silk Road" kvotalari Oʻzbekiston uchun qulay.</td></tr>
+    <tr><td><strong>MEXT</strong> (Yaponiya)</td><td>Bak. 17–24<br>Tadqiqot/Mag./PhD 35 gacha</td><td>Oʻqish puli, oylik stipendiya (~117 000–147 000 JPY), chipta.</td><td>Elchixona tavsiyasi: aprel–may. Yapon tili sharti yoʻnalishga bogʻliq.</td></tr>
+    <tr><td><strong>Nazarboyev universiteti</strong> (Qozogʻiston)</td><td>Bak., Mag., PhD</td><td>Oʻqish puli, stipendiya, yotoqxona (xalqaro talabalar uchun ham).</td><td>Ingliz tilida, yaqin va arzon safar.</td></tr>
+  </tbody>
+</table>
+
+<h3>Yevropa va Shimoliy Amerika</h3>
+<table>
+  <thead><tr><th style="width:20%">Dastur</th><th style="width:15%">Bosqich va yosh</th><th>Nimani qoplaydi</th><th style="width:22%">Izoh</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Stipendium Hungaricum</strong> (Vengriya)</td><td>Bak., Mag., PhD; yosh chegarasi yoʻq (ayrim yoʻnalishlarda bor)</td><td>Oʻqish puli, oylik stipendiya, yotoqxona yoki uy-joy puli, tibbiy sugʻurta.</td><td>Oʻzbekiston hamkor davlat. Ariza: noyabr–yanvar, Oʻzbekiston Oliy taʼlim vazirligi orqali.</td></tr>
+    <tr><td><strong>Italiya: DSU viloyat grantlari</strong></td><td>Bak., Mag., PhD; yosh chegarasi yoʻq</td><td>Oʻqish pulidan ozod + yillik grant (taxminan 5 000–7 000 EUR) + yotoqxona + oshxona (oila daromadiga qarab, ISEE).</td><td>SIDQ Academyʼning kuchli yoʻnalishi. Davlat universitetlarida ingliz tilidagi dasturlar koʻp. MAECI hukumat granti: mag. 28, PhD 30 yoshgacha.</td></tr>
+    <tr><td><strong>Germaniya: DAAD va bepul davlat universitetlari</strong></td><td>Mag., PhD (EPOS: ish tajribasi 2 yil)</td><td>DAAD: oylik stipendiya (~992 EUR mag., ~1 300 EUR PhD), sugʻurta, chipta. Davlat universitetlarida oʻqish oʻzi bepul.</td><td>Ariza: avgust–oktyabr (dasturga qarab). Ingliz tilidagi magistraturalar koʻp.</td></tr>
+    <tr><td><strong>Polsha, Latviya, Kipr</strong></td><td>Bak., Mag.</td><td>Davlat grantlari (Polsha NAWA, Latviya davlat stipendiyasi) va universitet chegirmalari.</td><td>Yevropa diplomi, nisbatan oson viza. SIDQ Academy yoʻnalishlari.</td></tr>
+    <tr><td><strong>AQSh: toʻliq moliyaviy yordam</strong></td><td>Bak. (yosh chegarasi yoʻq); Mag. (Fulbright)</td><td>Harvard, MIT, Yale, Princeton, Amherst kabi universitetlar ehtiyojga qarab 100% toʻlaydi. Fulbright: magistratura toʻliq.</td><td>Juda yuqori raqobat: SAT/ACT, TOEFL/IELTS, kuchli esse va faollik. Fulbright: may–iyun.</td></tr>
+    <tr><td><strong>Kanada</strong></td><td>Bak. (Lester B. Pearson, Toronto); PhD (Vanier)</td><td>Toʻliq oʻqish puli, yashash, kitob.</td><td>Juda tanlov; maktab tavsiyasi kerak.</td></tr>
+    <tr><td><strong>Rossiya kvotasi</strong></td><td>Bak., Mag., PhD</td><td>Oʻqish puli bepul, kichik stipendiya, yotoqxona.</td><td>Ariza: dekabr–fevral, education-in-russia portali.</td></tr>
+  </tbody>
+</table>
+
+<div class="box girls">
+  <p><strong>Qizlar uchun eng qulay "toʻliq grant" yoʻnalishlari (tajribamizdan):</strong> Türkiye Bursları (ilohiyot, tibbiyot, muhandislik), Italiya DSU (har qanday yoʻnalish, oilaviy daromadga qarab), Vengriya Stipendium Hungaricum, Qatar universiteti va HBKU, Al-Azhar (qizlar fakultetlari), Princess Nourah va KAUST (Saudiya), GKS va CSC. Bularning hech birida mahram talab qilinmaydi (Saudiyadagi PNU boʻyicha yuqoridagi izohga qarang).</p>
+</div>
+
+<!-- ================= 12. HUJJATLAR ================= -->
+<div class="section"></div>
+<h2>12. Hujjatlar roʻyxati va Oʻzbekistonda tayyorlash</h2>
+<div class="cols">
+  <div>
+    <h3>Shaxsiy hujjatlar</h3>
+    <ul class="check">
+      <li>Xorijga chiqish passporti (kamida 6 oy amal qilsin; amalda 1,5–2 yil qolgani maʼqul)</li>
+      <li>Oq fonli rasm (oʻlchamini platforma talabiga moslang)</li>
+      <li>Tugʻilganlik haqida guvohnoma</li>
+      <li>Ishlaydigan email va telefon raqami</li>
+    </ul>
+    <h3>Asosiy (majburiy) hujjatlar</h3>
+    <ul class="check">
+      <li>Attestat yoki diplom</li>
+      <li>Baholar ilovasi (transkript)</li>
+      <li>Sudlanmaganlik haqida maʼlumotnoma</li>
+      <li>Tibbiy maʼlumotnoma (yuqumli kasalliklar yoʻqligi)</li>
+      <li>Tavsiyanoma: tashkilot, taʼlim muassasasi yoki ilmiy shaxsdan</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Qoʻshimcha (ustunlik beradi yoki ayrim joyda soʻraladi)</h3>
+    <ul class="check">
+      <li>IELTS yoki TOEFL (ingliz tilidagi yoʻnalishlar uchun)</li>
+      <li>Arab tili sertifikati</li>
+      <li>Qurʼon yodlaganlik guvohnomasi (Qurʼon fakultetida toʻliq hifz shart)</li>
+      <li>Olimpiada, sport, koʻngillilik sertifikatlari</li>
+      <li>Motivatsion xat</li>
+      <li>Qizlar uchun: mahram hujjatlari (talab qilingan joyda), nikoh guvohnomasi (turmush qurgan boʻlsa)</li>
+      <li>Tugʻma musulmon boʻlmaganlar uchun Islomni qabul qilganlik guvohnomasi (ayrim universitetlar)</li>
+    </ul>
+    <h3>Magistratura / PhD uchun qoʻshimcha</h3>
+    <ul class="check">
+      <li>Bakalavr (PhD uchun magistr) diplomi va GPA koʻrsatilgan ilova</li>
+      <li>CV (akademik)</li>
+      <li>2 ta (PhD uchun 2–3 ta) ilmiy tavsiyanoma</li>
+      <li>Tadqiqot rejasi (research proposal)</li>
+      <li>Ilmiy maqolalar roʻyxati (boʻlsa)</li>
+      <li>Ilmiy rahbarning dastlabki roziligi (boʻlsa, katta ustunlik)</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Oʻzbekistonda tayyorlash tartibi</h3>
+<ol>
+  <li><strong>Maʼlumotnomalarni oling</strong> (sudlanmaganlik: my.gov.uz yoki Davlat xizmatlari markazi; tibbiy: poliklinika).</li>
+  <li><strong>Apostil qoʻydiring.</strong> Saudiya ham Apostil konvensiyasiga qoʻshilgan. Taʼlim hujjatlariga apostilni Bilim va malakalarni baholash agentligi qoʻyadi; boshqa hujjatlar uchun vakolatli idorani my.gov.uz koʻrsatadi.</li>
+  <li><strong>Rasmiy tarjimonda</strong> arabcha (yoki inglizcha) tarjima qildiring; tarjimani notarial tasdiqlang.</li>
+  <li><strong>Hammasini rangli, aniq PDF qilib skanerlang.</strong> Har bir fayl oʻz nomi bilan: "Attestat_Familiya.pdf".</li>
+  <li>Ism-familiya barcha hujjatlarda <strong>passportdagidek</strong> lotin yozuvida boʻlsin.</li>
+</ol>
+<div class="box warn"><p>Ayrim universitetlar apostildan tashqari Saudiya elchixonasi yoki madaniy attasheligi tasdigʻini ham soʻrashi mumkin (Taibah eʼlonida shunday). Tanlagan universitetingiz eʼlonidagi talabni albatta oʻqing.</p></div>
+
+<!-- ================= 13. ARIZA ================= -->
+<div class="section"></div>
+<h2>13. Ariza topshirish: qadamma-qadam</h2>
+<div class="step"><span class="num">1</span><div><a href="https://studyinsaudi.moe.gov.sa">studyinsaudi.moe.gov.sa</a> saytida roʻyxatdan oʻting va shartlarni qabul qiling. Email va parolni faqat oʻzingizda saqlang.</div></div>
+<div class="step"><span class="num">2</span><div>"Tashqi grant" (external scholarship) turini va bosqichni (bakalavr / magistratura / PhD / arab tili) tanlang.</div></div>
+<div class="step"><span class="num">3</span><div>Shaxsiy, aloqa va taʼlim maʼlumotlarini <strong>passportdagidek</strong> yozing.</div></div>
+<div class="step"><span class="num">4</span><div>Universitet va yoʻnalishlarni tanlang: platforma ruxsat bergan miqdorda bir nechta universitet, har birida attestatingizga mos yoʻnalish.</div></div>
+<div class="step"><span class="num">5</span><div>Hujjatlarni yuklang (rangli PDF, aniq, kesilmagan).</div></div>
+<div class="step"><span class="num">6</span><div>Hammasini qayta tekshirib, yuboring. Ariza raqamini saqlang.</div></div>
+<div class="step"><span class="num">7</span><div>Holatni muntazam tekshiring. Test yoki suhbatga (onlayn) chaqirilsangiz, qatnashing. Email va spam papkasini kuzating.</div></div>
+
+<h3>Muddatlar</h3>
+<p>2026-yilda Study in Saudi asosiy qabuli <strong>19-apreldan 21-maygacha</strong> boʻlgan. 2027-yil sanalari hali eʼlon qilinmagan. Hujjatlarni <strong>mart oyigacha</strong> tayyor qilib qoʻying. KAUST oʻz platformasida qabul qiladi: kuzgi qabul uchun muddat odatda yanvar boshida, bahorgi (faqat PhD) uchun sentyabr oxirida.</p>
+<p>Arizani oʻzingiz topshira olasiz. Taibah universiteti oʻz eʼlonida hech qanday vakili yoʻqligini va ariza uchun pul olmasligini yozgan. Hech bir Saudiya davlat universiteti ariza uchun toʻlov olmaydi.</p>
+
+<h3>Qabul imkonini oshiradigan 7 narsa</h3>
+<ol>
+  <li>Yuqori attestat/diplom bali, ayniqsa yoʻnalishga oid fanlarda.</li>
+  <li>Arab tili (shariat yoʻnalishlari) yoki IELTS/TOEFL (ingliz yoʻnalishlari) sertifikati.</li>
+  <li>Qurʼon hifzi guvohnomasi (islomiy yoʻnalishlar uchun katta ustunlik).</li>
+  <li>Aniq, shaxsiy, 1 betlik motivatsion xat: nega aynan bu universitet va yoʻnalish, bitirgach nima qilasiz.</li>
+  <li>Ilmiy rahbarning roziligi (magistratura/PhD).</li>
+  <li>Bir nechta universitet: orzu, oʻrtacha, zaxira.</li>
+  <li>Xatosiz, toʻliq, muddatidan oldin topshirilgan ariza.</li>
+</ol>
+
+<!-- ================= 14. QABULDAN KEYIN ================= -->
+<div class="section"></div>
+<h2>14. Qabul xatidan keyin</h2>
+<p>Madina universitetining rasmiy tartibi namuna boʻladi; boshqalarda ham shunga yaqin:</p>
+<ol>
+  <li>Qabul xabarnomasini yuklab oling.</li>
+  <li>Passport maʼlumotlari va boradigan shaharni tasdiqlang.</li>
+  <li>Saudiya Tashqi ishlar vazirligidan viza chiqishini kuting (universitet homiy sifatida rasmiylashtiradi).</li>
+  <li>Qabul va viza hujjatlarini yuklab, elchixonaga boring.</li>
+  <li>Passportdagi viza nusxasini tizimga yuklab, chipta soʻrang.</li>
+  <li>Belgilangan muddatgacha yetib boring.</li>
+</ol>
+
+<div class="cols">
+  <div>
+    <h3>Elchixona uchun hujjatlar</h3>
+    <ul class="check">
+      <li>Passport (kamida 6 oy)</li>
+      <li>Universitet qabul xati va viza maʼlumoti</li>
+      <li>Tibbiy maʼlumotnoma (elchixona koʻrsatgan klinikadan)</li>
+      <li>Sudlanmaganlik maʼlumotnomasi</li>
+      <li>Apostil qilingan attestat va tarjimasi</li>
+      <li>Rasmlar va viza anketasi</li>
+      <li>Moliyaviy imkoniyat yoki kafolat (grantda qabul xati asos boʻlishini soʻrab aniqlang)</li>
+      <li>18 yoshgacha boʻlsa, ota-ona roziligi</li>
+      <li>Qizlar uchun: mahram talab qilingan boʻlsa, uning hujjatlari va qarindoshlik dalili</li>
+    </ul>
+    <p class="footnote">Saudiya elchixonasi, Toshkent: Bobur koʻchasi, 3; tel. +998 71 281 51 01. Bu maʼlumot ochiq kataloglardan olindi, borishdan oldin qoʻngʻiroq qiling.</p>
+  </div>
+  <div>
+    <h3>Oʻzingiz bilan olib boring</h3>
+    <ul class="check">
+      <li>Barcha hujjatlarning <strong>asl nusxasi</strong> (tasdiqlari bilan) va 3–4 tadan koʻchirmasi</li>
+      <li>Rasmlar (6–8 dona)</li>
+      <li>Emlash va tibbiy qogʻozlar, doimiy dorilar retsepti</li>
+      <li>Birinchi haftalar uchun pul (stipendiya 1–2 oydan keyin boshlanadi)</li>
+      <li>Universitet xalqaro talabalar boʻlimi va kuratorning telefoni</li>
+    </ul>
+    <div class="box warn" style="margin-top:8pt"><p>Oʻqish uchun umra yoki turistik vizada bormang: talaba vizasiga oʻtkazish mumkin emas.</p></div>
+  </div>
+</div>
+
+<h3>Saudiyaga borgandan keyin</h3>
+<ol>
+  <li>Universitetning xalqaro talabalar boʻlimida roʻyxatdan oʻting va asl hujjatlarni topshiring.</li>
+  <li>Tibbiy koʻrikdan oʻting.</li>
+  <li>Iqoma (yashash guvohnomasi) rasmiylashtiring; universitet homiyligida qilinadi.</li>
+  <li>Yotoqxonaga joylashing.</li>
+  <li>SIM-karta oling, bank hisobi oching (stipendiya uchun).</li>
+  <li>Absher ilovasidan roʻyxatdan oʻting.</li>
+  <li>Dars jadvali va (kerak boʻlsa) arab tili tayyorlov kursiga yoziling.</li>
+</ol>
+
+<!-- ================= 15. XATOLAR ================= -->
+<h2>15. Koʻp uchraydigan xatolar</h2>
+<div class="cols">
+  <div><ul>
+    <li>Ismni passportdan boshqacha yozish.</li>
+    <li>Xira yoki kesilgan skaner yuklash.</li>
+    <li>Muddat oxirgi kunini kutish.</li>
+    <li>Faqat bitta universitetga topshirish.</li>
+    <li>Attestat yoʻnalishiga mos kelmaydigan fakultet tanlash.</li>
+    <li>Yosh chegarasini tekshirmasdan topshirish.</li>
+  </ul></div>
+  <div><ul>
+    <li>"Grant kafolatlayman" degan odamga pul berish.</li>
+    <li>Platforma parolini begonaga berish.</li>
+    <li>Qizlar: mahram shartini oxirgi bosqichda bilib qolish.</li>
+    <li>Magistratura/PhD: tadqiqot rejasisiz yoki umumiy gaplar bilan topshirish.</li>
+    <li>Tarjimani notarial tasdiqlamaslik, apostilni unutish.</li>
+    <li>Email va spam papkasini tekshirmaslik: chaqiruv oʻtib ketadi.</li>
+  </ul></div>
+</div>
+
+<!-- ================= 16. O'ZINGIZNI TEKSHIRING ================= -->
+<div class="section"></div>
+<h2 class="pb" style="margin-top:0">16. Oʻzingizni tekshiring: "Men buni mustaqil qila olamanmi?"</h2>
+<p>Quyidagi 12 savolga halol javob bering. Har bir "Ha" uchun 1 ball.</p>
+<table>
+  <thead><tr><th style="width:5%" class="c">№</th><th>Savol</th><th style="width:9%" class="c">Ha</th><th style="width:9%" class="c">Yoʻq</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Yoshim va bosqichim (bakalavr/magistratura/PhD) 3-boʻlimdagi chegaraga aniq mos kelishini tekshirdim.</td><td></td><td></td></tr>
+    <tr><td class="c">2</td><td>Attestat/diplomim yoʻnalishga mos va 5 yildan eski emas (yoki universitet talabiga mos).</td><td></td><td></td></tr>
+    <tr><td class="c">3</td><td>Kamida 4 ta universitetning <em>joriy yilgi</em> rasmiy eʼlonini oʻzim oʻqib chiqdim (arab yoki ingliz tilida).</td><td></td><td></td></tr>
+    <tr><td class="c">4</td><td>(Qizlar uchun) tanlagan har bir universitetda mahram talab qilinish-qilinmasligini yozma aniqladim.</td><td></td><td></td></tr>
+    <tr><td class="c">5</td><td>Apostil qayerda, qancha vaqtda va qanday tartibda qoʻyilishini bilaman.</td><td></td><td></td></tr>
+    <tr><td class="c">6</td><td>Tarjima va notarial tasdiq uchun ishonchli tarjimonim bor.</td><td></td><td></td></tr>
+    <tr><td class="c">7</td><td>Motivatsion xatni (yoki tadqiqot rejasini) oʻzim, shablonsiz, yoʻnalishga mos qilib yoza olaman.</td><td></td><td></td></tr>
+    <tr><td class="c">8</td><td>Tavsiyanoma beradigan 2 ta shaxs bilan kelishib boʻldim.</td><td></td><td></td></tr>
+    <tr><td class="c">9</td><td>Study in Saudi platformasidagi xatolik yoki rad etish sababini oʻzim tahlil qila olaman.</td><td></td><td></td></tr>
+    <tr><td class="c">10</td><td>Suhbat yoki onlayn test boʻlsa, arab/ingliz tilida javob bera olaman.</td><td></td><td></td></tr>
+    <tr><td class="c">11</td><td>Viza, elchixona, tibbiy koʻrik va chipta tartibini boshidan oxirigacha tasavvur qilaman.</td><td></td><td></td></tr>
+    <tr><td class="c">12</td><td>Saudiyadan tashqari kamida 2 ta zaxira davlat (Turkiya, Italiya, Vengriya, Qatar va h.k.) uchun ham muddat va hujjatlarni bilaman.</td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="score">
+  <p><strong>10–12 ball.</strong> Siz tayyorsiz. Shu qoʻllanma bilan arizani oʻzingiz topshiring. Oxirgi tekshiruv kerak boʻlsa, hujjatlaringizni bizga bir marta koʻrsating: bu bepul.</p>
+  <p><strong>6–9 ball.</strong> Asos bor, lekin 2–4 ta boʻsh joy bor. Aynan shu boʻsh joylar rad etishga sabab boʻladi. Bizga yozing: qaysi qadamda yordam kerakligini birga aniqlaymiz.</p>
+  <p><strong>0–5 ball.</strong> Mustaqil topshirish xavfli: bir yil yoʻqotish ehtimoli katta. Biz bilan boshidan rejalashtiring. Birinchi maslahat bepul.</p>
+</div>
+
+<p>Bu test sizni qoʻrqitish uchun emas. Har yili minglab abituriyent ariza topshiradi va koʻplari oddiy texnik xato tufayli (notoʻgʻri skaner, yosh chegarasi, mos kelmaydigan yoʻnalish, mahram sharti) hatto koʻrib chiqilmasdan rad etiladi. Bizning ishimiz aynan shu xatolarni oldindan yoʻq qilish.</p>
+
+<!-- ================= 17. SIDQ BILAN ISHLASH ================= -->
+<div class="section"></div>
+<h2>17. SIDQ Academy bilan ishlash tartibi</h2>
+<div class="step"><span class="num">1</span><div><strong>Bepul dastlabki maslahat (15–20 daqiqa).</strong> Telegram yoki telefon orqali. Yoshingiz, attestat/diplom, til darajasi va maqsadingizni soʻraymiz. Shu yerda halol aytamiz: real imkoniyat bormi, qaysi davlatlarda.</div></div>
+<div class="step"><span class="num">2</span><div><strong>Shaxsiy reja.</strong> 4–6 ta universitet (Saudiya va zaxira davlatlar), hujjatlar roʻyxati, muddatlar jadvali. Yozma holda sizga beriladi.</div></div>
+<div class="step"><span class="num">3</span><div><strong>Hujjatlar va matnlar.</strong> Apostil va tarjima boʻyicha yoʻnaltirish, har bir skanerni tekshirish, motivatsion xat / tadqiqot rejasi ustida birgalikda ishlash.</div></div>
+<div class="step"><span class="num">4</span><div><strong>Ariza.</strong> Platformada siz bilan birga toʻldiramiz. Akkaunt va parol faqat sizda.</div></div>
+<div class="step"><span class="num">5</span><div><strong>Natija va viza.</strong> Chaqiruv, suhbatga tayyorgarlik, elchixona hujjatlari, chipta, Saudiyada birinchi haftalar boʻyicha koʻrsatma. Ota-onalar bilan alohida suhbat.</div></div>
+
+<div class="box">
+  <p><strong>Bizning 5 vaʼdamiz:</strong> (1) grant "kafolati" sotmaymiz; (2) faqat rasmiy eʼlon va rasmiy platforma; (3) parolingiz va hujjatlaringiz sizda qoladi; (4) real imkoniyat boʻlmasa, ochiq aytamiz va boshqa yoʻl taklif qilamiz; (5) qizlar va ularning oilalari uchun xavfsizlik va shartlar boʻyicha toʻliq ochiqlik.</p>
+</div>
+
+<div class="cta">
+  <h3>Hujjatlaringizni koʻrib chiqdingizmi? Endi bizga yozing.</h3>
+  <p>Bir xabar yuboring: <em>"Saudiya, [bakalavr/magistratura/PhD], [yosh], [yoʻnalish]"</em>. 24 soat ichida javob beramiz.</p>
+  <p class="big">Telefon / Telegram: <a href="tel:+998941733317">+998 94 173 33 17</a></p>
+  <p class="big">Telegram kanal va murojaat: <a href="https://t.me/SidqAcademy">@SidqAcademy</a></p>
+  <p style="margin-top:6pt;font-size:9.5pt">SIDQ Academy · Xalqaro taʼlim konsaltingi · Oʻzbekiston. Saudiya Arabistoni, Turkiya, Italiya, Germaniya, Janubiy Koreya, Xitoy, Polsha, Latviya, Kipr, AQSh, Kanada.</p>
+</div>
+
+<!-- ================= 18. MANBALAR ================= -->
+<h2>18. Manbalar va izoh</h2>
+<p>Maʼlumotlar 2026-yil dekabr holatiga, quyidagi rasmiy manbalar asosida. Shartlar har yili oʻzgaradi: topshirishdan oldin universitetning yangi eʼlonini oʻqing.</p>
+<ul class="footnote">
+  <li>Study in Saudi: <a href="https://studyinsaudi.moe.gov.sa">studyinsaudi.moe.gov.sa</a> (savol-javoblar, qabul muddatlari)</li>
+  <li>Saudiya Taʼlim vazirligi, davlat universitetlari grantlari: <a href="https://moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships">moe.gov.sa</a></li>
+  <li>King Saud universiteti, xorijlik talabalar granti (stipendiya miqdorlari): ksu.edu.sa</li>
+  <li>King Abdulaziz universiteti, xalqaro talabalar grant dasturlari (yosh chegaralari 35/40): <a href="https://kau.edu.sa/en/page/international-student-scholarships">kau.edu.sa</a></li>
+  <li>Princess Nourah universiteti, tashqi grant: <a href="https://pnu.edu.sa/en/RegAdm/RegBSC/Pages/External.aspx">pnu.edu.sa</a></li>
+  <li>Umm al-Quro universiteti, grant shartlari (mahram): <a href="https://uqu.edu.sa/en/dar/141156">uqu.edu.sa</a></li>
+  <li>KFUPM, xalqaro talabalar uchun oʻqish puli va grant: <a href="https://kfupm.edu.sa/study/international-students/fees-and-scholarships">kfupm.edu.sa</a></li>
+  <li>KAUST qabul va fellowship: <a href="https://admissions.kaust.edu.sa">admissions.kaust.edu.sa</a></li>
+  <li>Madina Islom universiteti, xorijliklar uchun talablar: iu.edu.sa</li>
+  <li>Taibah universiteti, tashqi grant eʼloni (1443 h.); Imom Muhammad ibn Saud universiteti, grantlar: imamu.edu.sa</li>
+  <li>Türkiye Bursları: turkiyeburslari.gov.tr · GKS: studyinkorea.go.kr · CSC: campuschina.org · MEXT: studyinjapan.go.jp · Stipendium Hungaricum: stipendiumhungaricum.hu · DAAD: daad.de · Al-Azhar: azhar.edu.eg · Qatar universiteti: qu.edu.qa · HBKU: hbku.edu.qa · Khalifa: ku.ac.ae · MBZUAI: mbzuai.ac.ae</li>
+  <li>HCCH: Saudiyada Apostil konvensiyasi; Oʻzbekiston: my.gov.uz</li>
+</ul>
+<p class="footnote">Stipendiya summalari va muddatlar taxminiy boʻlib, rasmiy eʼlonlar va uchinchi tomon manbalaridan olingan; ular har yili qayta koʻrib chiqiladi. Bu qoʻllanma maʼlumot beruvchi hujjat boʻlib, hech qanday qabul yoki grantni kafolatlamaydi. © SIDQ Academy, 2026. Tarqatish erkin, manba koʻrsatilsin.</p>
+
+</body>
+</html>
